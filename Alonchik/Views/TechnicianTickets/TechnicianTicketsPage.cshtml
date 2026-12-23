@@ -1,0 +1,170 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALONCHIK - ניהול תקלה</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/TechnicianTickets.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- סרגל צד ימני -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🍃</div>
+            <div class="brand-name">ALONCHIK</div>
+            <div class="brand-sub">BUSINESS STUDIO</div>
+        </div>
+
+        <div class="menu-label">תפריט ראשי</div>
+        <a href="#" class="nav-item"><span>🏠</span> בית</a>
+        <a href="#" class="nav-item"><span>💬</span> פניות</a>
+        <a href="#" class="nav-item"><span>👥</span> לקוחות</a>
+        <a href="#" class="nav-item active"><span>🔧</span> תקלות</a>
+        <a href="#" class="nav-item"><span>🛍️</span> הזמנות</a>
+        <a href="#" class="nav-item"><span>📦</span> קטלוג</a>
+        <a href="#" class="nav-item"><span>📈</span> אנליטיקות</a>
+        <a href="#" class="nav-item"><span>⭐</span> דירוגים</a>
+        <a href="#" class="nav-item"><span>⚙️</span> הגדרות</a>
+    </aside>
+
+    <!-- תוכן ראשי -->
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="date-text">יום רביעי, 23 דצמבר</div>
+            <div class="avatar">ט</div>
+        </header>
+
+        <!-- באנר עליון -->
+        <section class="hero-banner">
+            <div>
+                <h1 class="hero-title">טיפול בתקלה #<span id="ticketId">T-1042</span></h1>
+                <p class="hero-sub">מתוכנן להיום בשעה 14:30 · מערכת מיזוג אוויר</p>
+            </div>
+            <div class="badges">
+                <span class="pill pill-warm">דחיפות: Urgent</span>
+                <span id="statusBadge" class="pill pill-ac">סטטוס: Assigned</span>
+            </div>
+        </section>
+
+        <!-- כרטיסי מידע מהיר -->
+        <section class="stats-grid">
+            <div class="mini-card">
+                <div class="icon-box icon-warm">👤</div>
+                <div>
+                    <span class="mini-label">לקוח</span>
+                    <span class="mini-val">דני כהן · 050-1234567</span>
+                </div>
+            </div>
+            <div class="mini-card">
+                <div class="icon-box icon-olive">📍</div>
+                <div>
+                    <span class="mini-label">כתובת הגעה</span>
+                    <span class="mini-val">הרצל 18, כפר יונה</span>
+                </div>
+            </div>
+            <div class="mini-card">
+                <div class="icon-box icon-ac">❄️</div>
+                <div>
+                    <span class="mini-label">יחידת מיזוג</span>
+                    <span class="mini-val">Tadiran MiniCentral</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- פרטי תקלה ועדכון הגעה -->
+        <section class="card">
+            <h2 class="card-title">תיאור התקלה וסטטוס הגעה</h2>
+            <div class="fault-box">
+                המזגן לא מקרר, יוצא אוויר חם מהפתחים ויש רעש קל מהמדחס.
+            </div>
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                <button id="arrivedBtn" class="btn btn-ac" type="button">📍 הגעתי ליעד (עדכן ל-InProgress)</button>
+                <span id="gpsInfo" style="font-size:0.86rem; color:var(--text-muted);"></span>
+            </div>
+        </section>
+
+        <!-- דוח אבחון וצ'ק-ליסט -->
+        <section class="card">
+            <h2 class="card-title">דוח אבחון וצ'ק-ליסט</h2>
+            <div class="checklist">
+                <label class="chk-item"><input type="checkbox" class="chk" value="filters_clean" /> ניקוי / בדיקת פילטרים</label>
+                <label class="chk-item"><input type="checkbox" class="chk" value="gas_pressure_ok" /> בדיקת לחץ גז</label>
+                <label class="chk-item"><input type="checkbox" class="chk" value="capacitor_checked" /> בדיקת קבל מדחס / מאוורר</label>
+                <label class="chk-item"><input type="checkbox" class="chk" value="drainage_clear" /> בדיקת ניקוז</label>
+            </div>
+
+            <label style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:6px;">הערות טכנאי</label>
+            <textarea id="techNotes" rows="3" placeholder="תאר את ממצאי הבדיקה והטיפול..."></textarea>
+
+            <div style="margin-top:14px;">
+                <label style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:6px;">צילום / העלאת תמונות מהתקלה</label>
+                <input type="file" id="mediaFiles" multiple accept="image/*" />
+            </div>
+
+            <div style="margin-top:16px;">
+                <button id="saveReportBtn" class="btn btn-primary" type="button">שמור דוח אבחון</button>
+            </div>
+        </section>
+
+        <!-- חלקי חילוף -->
+        <section class="card">
+            <h2 class="card-title">חלקי חילוף שנצרכו</h2>
+            <div class="parts-grid">
+                <div>
+                    <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:4px;">בחר חלק</label>
+                    <select id="partSelect">
+                        <option value="part-1" data-name="קבל מדחס 35uF" data-price="120">קבל מדחס 35uF (120 ₪)</option>
+                        <option value="part-2" data-name="חיישן טמפרטורה NTC" data-price="85">חיישן טמפרטורה NTC (85 ₪)</option>
+                        <option value="part-3" data-name="מילוי גז R32 (ק״ג)" data-price="220">מילוי גז R32 (220 ₪)</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:4px;">כמות</label>
+                    <input type="number" id="partQty" min="1" value="1" />
+                </div>
+                <div>
+                    <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:4px;">מקור מלאי</label>
+                    <select id="partSource">
+                        <option value="VanInventory">מלאי רכב טכנאי</option>
+                        <option value="CentralWarehouse">מחסן מרכזי</option>
+                    </select>
+                </div>
+                <button id="addPartBtn" class="btn btn-outline" type="button">+ הוסף חלק</button>
+            </div>
+
+            <table id="partsTable">
+                <thead>
+                    <tr>
+                        <th>שם החלק</th>
+                        <th>כמות</th>
+                        <th>מקור</th>
+                        <th>מחיר יחידה</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- חתימת לקוח וסגירה -->
+        <section class="card">
+            <h2 class="card-title">חתימת לקוח וסגירת קריאה</h2>
+            <canvas id="signatureCanvas" width="520" height="170"></canvas>
+            <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+                <button id="clearSigBtn" class="btn btn-outline" type="button">נקה חתימה</button>
+                <button id="closeTicketBtn" class="btn btn-olive" type="button">✔ סיים וסגור קריאה</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="~/js/TechnicianTickets.js" asp-append-version="true"></script>
+</body>
+</html>
