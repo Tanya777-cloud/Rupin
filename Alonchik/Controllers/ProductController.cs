@@ -4,11 +4,23 @@ namespace WebApplication1.Controllers
 {
     public class ProductController : Controller
     {
-        // GET: ProductController
+        private static readonly List<string> products = new()
+        {
+            "סט דמפרים",
+            "מזגנים",
+            "פתרונות לבית חכם",
+            "ביטוחים"
+        };
+
         public ActionResult Index()
         {
-            return View();
+            return View(products);
         }
 
+        [HttpGet]
+        public ActionResult GetProducts()
+        {
+            return Json(products);
+        }
     }
 }
