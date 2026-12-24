@@ -137,3 +137,12 @@ body {
         font-size: 26px;
     }
 }
+
+.products .role-icon {
+    background: #e0e7d6;
+    color: #627a50;
+}
+
+@media (min-width: 651px) {
+    .role-card.products { grid-column: 2; }
+}

@@ -1,0 +1,28 @@
+@model System.Collections.Generic.List<string>
+@{
+    ViewData["Title"] = "מוצרים";
+}
+
+<section class="py-4">
+    <a asp-controller="Entry" asp-action="Index" class="d-inline-block mb-4">
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        חזרה למסך הבית
+    </a>
+    <h1 class="h3 fw-bold mb-3">מוצרים</h1>
+    @if (Model.Count == 0)
+    {
+        <p>אין מוצרים להצגה כרגע.</p>
+    }
+    else
+    {
+        <ul class="list-unstyled d-grid gap-2">
+            @foreach (var product in Model)
+            {
+                <li class="d-flex align-items-center gap-3 rounded-3 p-3" style="background-color: var(--cream)">
+                    <i class="fa-solid fa-box" style="color: var(--olive)" aria-hidden="true"></i>
+                    <span>@product</span>
+                </li>
+            }
+        </ul>
+    }
+</section>
