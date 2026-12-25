@@ -1,0 +1,14 @@
+{
+    // Runs the ASP.NET project (Alonchik/WebApplication1.csproj) with C# Dev Kit.
+    // The app opens at http://localhost:5018 (profile "http" in Properties/launchSettings.json).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Rupin (.NET)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Alonchik/WebApplication1.csproj",
+            "launchConfigurationId": "TargetFramework=;http"
+        }
+    ]
+}

@@ -10,6 +10,13 @@ public class Product
     [Key]
     [Column("PRODUCT_ID")]
     public int Id { get; set; }
+    
     [Column("NAME")]
     public required string Name { get; set; }
+
+    [Column("CATEGORY")]
+    public required string Category { get; set; }
+
+    [Column("ICON")]
+    public string? Icon { get; set; }
 }

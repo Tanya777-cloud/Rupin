@@ -1,0 +1,59 @@
+@model WebApplication1.Models.ProductFilterViewModel
+@{
+    ViewData["Title"] = "קטלוג מוצרים";
+}
+
+<section class="py-4">
+    <a asp-controller="Entry" asp-action="Index" class="d-inline-block mb-4">
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        חזרה למסך הבית
+    </a>
+    <h1 class="h3 fw-bold mb-3">קטלוג מוצרים</h1>
+
+    @* חיפוש לפי שם *@
+    <form method="get" asp-action="Search" class="d-flex gap-2 mb-3">
+        <input type="hidden" name="category" value="@Model.Category" />
+        <input type="text" name="q" value="@Model.Query" class="form-control" placeholder="חיפוש לפי שם מוצר..." />
+        <button type="submit" class="btn btn-success">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> חיפוש
+        </button>
+        @if (!string.IsNullOrEmpty(Model.Category) || !string.IsNullOrEmpty(Model.Query))
+        {
+            <a asp-action="Search" class="btn btn-outline-secondary text-nowrap">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i> נקה מסנן
+            </a>
+        }
+    </form>
+
+    @* סינון לפי קטגוריה *@
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a asp-action="Search" asp-route-q="@Model.Query"
+           class="btn @(string.IsNullOrEmpty(Model.Category) ? "btn-success" : "btn-outline-success")">הכול</a>
+        @foreach (var c in Model.Categories)
+        {
+            <a asp-action="Search" asp-route-category="@c" asp-route-q="@Model.Query"
+               class="btn @(c == Model.Category ? "btn-success" : "btn-outline-success")">@c</a>
+        }
+    </div>
+
+    @* התוצאות *@
+    @if (Model.Products.Count == 0)
+    {
+        <p>לא נמצאו מוצרים.</p>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var p in Model.Products)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="text-center rounded-3 p-4 h-100" style="background-color: var(--cream)">
+                        <i class="@(p.Icon ?? "fa-solid fa-box") fa-2x mb-2" style="color: var(--olive)" aria-hidden="true"></i>
+                        <div class="fw-bold">@p.Name</div>
+                        <small class="text-muted">@p.Category</small>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>
