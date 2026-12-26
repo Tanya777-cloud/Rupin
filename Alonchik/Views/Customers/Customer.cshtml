@@ -81,7 +81,11 @@
                 </td>
 
                 <td>
-                    <button type="button" disabled>עריכה</button>
+                    <a asp-controller="Customer"
+                        asp-action="Edit"
+                        asp-route-id="@customer.Id">
+                            עריכה
+                    </a>
                     <button type="button" disabled>מחיקה</button>
                 </td>
             </tr>
