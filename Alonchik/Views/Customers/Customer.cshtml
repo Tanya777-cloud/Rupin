@@ -1,4 +1,70 @@
-﻿
-    <h1>ניהול לקוחות</h1>
-<p>ברוכים הבאים למסך ניהול הלקוחות</p>
+﻿@{
+    ViewData["Title"] = "ניהול לקוחות";
+}
 
+<div class="customers-page" dir="rtl">
+
+    <div class="customers-header">
+        <h1>ניהול לקוחות</h1>
+        <button type="button" disabled>
+            + הוספת לקוח
+        </button>
+    </div>
+
+    <div class="customers-filters">
+
+        <input type="search"
+               placeholder="חיפוש לפי שם או טלפון"
+               disabled />
+
+        <select disabled>
+            <option>כל תחומי הפעילות</option>
+            <option>מיזוג אוויר</option>
+            <option>שמן זית</option>
+            <option>שני העסקים</option>
+            <option>ללא שיוך</option>
+        </select>
+
+    </div>
+
+    <div class="customers-table-container">
+
+        <table class="customers-table">
+            <thead>
+                <tr>
+                    <th>שם הלקוח</th>
+                    <th>טלפון</th>
+                    <th>כתובת</th>
+                    <th>תחום עסקי</th>
+                    <th>פעולות</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>משה לוי</td>
+                    <td>050-XXXXXXX</td>
+                    <td>חיפה</td>
+                    <td>מיזוג אוויר</td>
+                    <td>
+                        <button type="button" disabled>עריכה</button>
+                        <button type="button" disabled>מחיקה</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>דנה כהן</td>
+                    <td>052-XXXXXXX</td>
+                    <td>נתניה</td>
+                    <td>שמן זית</td>
+                    <td>
+                        <button type="button" disabled>עריכה</button>
+                        <button type="button" disabled>מחיקה</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
