@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WebApplication1.DAL;
 using WebApplication1.Models;
+
 namespace WebApplication1.Controllers;
 
 public class CustomerController : Controller
@@ -12,9 +13,66 @@ public class CustomerController : Controller
         _context = context;
     }
 
-    public IActionResult Get()
+    [HttpGet]
+    public IActionResult Get(string? search, string? business)
     {
-        var customers = _context.Customers.ToList();
+        var query = _context.Customers.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            search = search.Trim();
+
+            var phoneSearch = search
+                .Replace(" ", "")
+                .Replace("-", "")
+                .Replace("+", "");
+
+            if (phoneSearch.Length > 0 && phoneSearch.All(char.IsDigit))
+            {
+                query = query.Where(c =>
+                    (c.CountryCode + c.AreaCode + c.PhoneNumber)
+                        .Contains(phoneSearch) ||
+
+                    ("0" + c.AreaCode + c.PhoneNumber)
+                        .Contains(phoneSearch));
+            }
+            else
+            {
+                var nameSearch = search.ToUpperInvariant();
+
+                query = query.Where(c =>
+                    (c.FirstName + " " + c.LastName)
+                        .ToUpper().Contains(nameSearch));
+            }
+        }
+
+        var customers = query.ToList();
+
+switch (business)
+{
+    case "ac":
+        customers = customers.Where(c =>
+            c.IsACCustomer).ToList();
+        break;
+
+    case "olive":
+        customers = customers.Where(c =>
+            c.IsOliveOilCustomer).ToList();
+        break;
+
+    case "both":
+        customers = customers.Where(c =>
+            c.IsACCustomer && c.IsOliveOilCustomer).ToList();
+        break;
+
+    case "none":
+        customers = customers.Where(c =>
+            !c.IsACCustomer && !c.IsOliveOilCustomer).ToList();
+        break;
+}
+
+    ViewData["Search"] = search;
+    ViewData["Business"] = business;
 
         return View("~/Views/Customers/Customer.cshtml", customers);
     }
@@ -61,7 +119,7 @@ public class CustomerController : Controller
         int id,
         [Bind("FirstName,LastName,CountryCode,AreaCode,PhoneNumber,Address,Notes,IsACCustomer,IsOliveOilCustomer")]
         Customer customer)
-        {
+    {
         var existingCustomer = _context.Customers.Find(id);
 
         if (existingCustomer == null)

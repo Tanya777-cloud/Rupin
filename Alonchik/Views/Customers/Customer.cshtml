@@ -12,22 +12,51 @@
             </a>
     </div>
 
-    <div class="customers-filters">
+    <form class="customers-filters"
+        asp-controller="Customer"
+        asp-action="Get"
+        method="get">
 
         <input type="search"
-               placeholder="חיפוש לפי שם או טלפון"
-               disabled />
+            name="search"
+            value="@(ViewData["Search"])"
+            placeholder="חיפוש לפי שם או טלפון" />
 
-        <select disabled>
-            <option>כל תחומי הפעילות</option>
-            <option>מיזוג אוויר</option>
-            <option>שמן זית</option>
-            <option>שני העסקים</option>
-            <option>ללא שיוך</option>
-        </select>
+        <select name="business">
 
-    </div>
+        <option value="">
+            כל תחומי הפעילות
+        </option>
 
+        <option value="ac"
+                selected="@(ViewData["Business"]?.ToString() == "ac")">
+            מיזוג אוויר
+        </option>
+
+        <option value="olive"
+                selected="@(ViewData["Business"]?.ToString() == "olive")">
+            שמן זית
+        </option>
+
+        <option value="both"
+                selected="@(ViewData["Business"]?.ToString() == "both")">
+            שני העסקים
+        </option>
+
+        <option value="none"
+                selected="@(ViewData["Business"]?.ToString() == "none")">
+            ללא שיוך
+        </option>
+
+    </select>
+
+        <button type="submit">חיפוש</button>
+
+        <a asp-controller="Customer" asp-action="Get">
+            ניקוי
+        </a>
+
+    </form>
     <div class="customers-table-container">
 
         <table class="customers-table">
