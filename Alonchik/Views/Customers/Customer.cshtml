@@ -1,4 +1,5 @@
-﻿@{
+﻿@model List<WebApplication1.Models.Customer>
+@{
     ViewData["Title"] = "ניהול לקוחות";
 }
 
@@ -40,29 +41,53 @@
                 </tr>
             </thead>
 
-            <tbody>
-                <tr>
-                    <td>משה לוי</td>
-                    <td>050-XXXXXXX</td>
-                    <td>חיפה</td>
-                    <td>מיזוג אוויר</td>
-                    <td>
-                        <button type="button" disabled>עריכה</button>
-                        <button type="button" disabled>מחיקה</button>
-                    </td>
-                </tr>
+<tbody>
+    @if (Model.Count == 0)
+    {
+        <tr>
+            <td colspan="5">אין לקוחות להצגה</td>
+        </tr>
+    }
+    else
+    {
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.FirstName @customer.LastName</td>
 
-                <tr>
-                    <td>דנה כהן</td>
-                    <td>052-XXXXXXX</td>
-                    <td>נתניה</td>
-                    <td>שמן זית</td>
-                    <td>
-                        <button type="button" disabled>עריכה</button>
-                        <button type="button" disabled>מחיקה</button>
-                    </td>
-                </tr>
-            </tbody>
+                <td dir="ltr">
+                    +@customer.CountryCode @customer.AreaCode @customer.PhoneNumber
+                </td>
+
+                <td>@customer.Address</td>
+
+                <td>
+                    @if (customer.IsACCustomer && customer.IsOliveOilCustomer)
+                    {
+                        <span>שני העסקים</span>
+                    }
+                    else if (customer.IsACCustomer)
+                    {
+                        <span>מיזוג אוויר</span>
+                    }
+                    else if (customer.IsOliveOilCustomer)
+                    {
+                        <span>שמן זית</span>
+                    }
+                    else
+                    {
+                        <span>ללא שיוך</span>
+                    }
+                </td>
+
+                <td>
+                    <button type="button" disabled>עריכה</button>
+                    <button type="button" disabled>מחיקה</button>
+                </td>
+            </tr>
+        }
+    }
+</tbody>
         </table>
 
     </div>
