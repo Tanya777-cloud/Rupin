@@ -1,0 +1,67 @@
+@model WebApplication1.Models.Customer
+
+@{
+    ViewData["Title"] = "הוספת לקוח";
+}
+
+<h1>הוספת לקוח חדש</h1>
+
+<form asp-controller="Customer" asp-action="Create" method="post">
+    <div asp-validation-summary="All"></div>
+
+    <div>
+        <label asp-for="FirstName">שם פרטי</label>
+        <input asp-for="FirstName" />
+    </div>
+
+    <div>
+        <label asp-for="LastName">שם משפחה</label>
+        <input asp-for="LastName" />
+    </div>
+
+    <div>
+        <label asp-for="CountryCode">קידומת מדינה</label>
+        <input asp-for="CountryCode" />
+    </div>
+
+    <div>
+        <label asp-for="AreaCode">קידומת טלפון</label>
+        <input asp-for="AreaCode" />
+    </div>
+
+    <div>
+        <label asp-for="PhoneNumber">מספר טלפון</label>
+        <input asp-for="PhoneNumber" />
+    </div>
+
+    <div>
+        <label asp-for="Address">כתובת</label>
+        <input asp-for="Address" />
+    </div>
+
+    <div>
+        <label asp-for="Notes">הערות</label>
+        <textarea asp-for="Notes"></textarea>
+    </div>
+
+    <div>
+        <label>תחומי פעילות</label>
+
+        <div>
+            <input asp-for="IsACCustomer" />
+            <label asp-for="IsACCustomer">מיזוג אוויר</label>
+        </div>
+
+        <div>
+            <input asp-for="IsOliveOilCustomer" />
+            <label asp-for="IsOliveOilCustomer">שמן זית</label>
+        </div>
+    </div>
+
+    <button type="submit">שמירה</button>
+
+    <a asp-controller="Customer" asp-action="Get">
+        ביטול
+    </a>
+
+</form>
