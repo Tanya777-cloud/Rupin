@@ -12,6 +12,7 @@ const orderScreen = document.getElementById("order-screen");
 const confirmScreen = document.getElementById("confirm-screen");
 
 let tins = MIN_TINS;
+let citiesFailed = false; // האם טעינת הערים נכשלה
 
 // ---------- ערים ----------
 
@@ -29,6 +30,7 @@ async function loadCities() {
             citySelect.add(new Option(city.cityName, city.cityId));
         }
     } catch {
+        citiesFailed = true;
         citySelect.replaceChildren(new Option("לא הצלחנו לטעון את הערים", ""));
         showFormError("לא הצלחנו לטעון את רשימת הערים. רעננו את הדף ונסו שוב.");
     }
@@ -65,7 +67,11 @@ function validate(order) {
 
     if (!order.fullName) errors.fullName = "יש להזין שם מלא";
     if (!/^05[0-9]{8}$/.test(order.phone)) errors.phone = "מספר הטלפון צריך להכיל 10 ספרות ולהתחיל ב-05";
-    if (!order.cityId) errors.cityId = "יש לבחור עיר";
+    if (citiesFailed) {
+        errors.cityId = "רשימת הערים לא נטענה. רעננו את הדף ונסו שוב.";
+    } else if (!order.cityId) {
+        errors.cityId = "יש לבחור עיר";
+    }
     if (!order.street) errors.street = "יש להזין רחוב";
     if (!order.houseNumber) errors.houseNumber = "יש להזין מספר בית";
 
