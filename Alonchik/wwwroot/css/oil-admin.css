@@ -1,0 +1,221 @@
+/* דף הניהול של אלון. הצבעים מ-site.css, הכותרת, הכרטיסים והשדות מ-oil-order.css. */
+
+[hidden] {
+    display: none !important;
+}
+
+.admin-logout {
+    margin-inline-start: auto;
+    padding: 9px 16px;
+    font-size: 15px;
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid var(--olive);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#login-screen h1 {
+    margin-bottom: 18px;
+}
+
+#username,
+#password {
+    text-align: right;
+}
+
+.admin-main {
+    max-width: 760px;
+}
+
+.admin-title {
+    margin: 0 0 16px;
+    font-size: 26px;
+    color: var(--primary);
+}
+
+.admin-title:focus {
+    outline: none;
+}
+
+/* כרטיסי הסיכום */
+
+.admin-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 18px;
+}
+
+/* המספר מוצג מעל התווית */
+.admin-summary div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 14px 8px;
+    text-align: center;
+    background: var(--light-olive);
+    border-radius: 14px;
+}
+
+.admin-summary dt {
+    font-size: 14px;
+}
+
+.admin-summary dd {
+    margin: 0;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* סינון ורענון */
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-toolbar label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.admin-toolbar input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+}
+
+.admin-message {
+    margin: 18px 0;
+    text-align: center;
+}
+
+/* עיר */
+
+.admin-city {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 26px 0 10px;
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.admin-city small {
+    font-size: 15px;
+    font-weight: normal;
+    color: var(--text);
+}
+
+/* הזמנה */
+
+.admin-order {
+    margin-bottom: 12px;
+    padding: 18px;
+}
+
+.admin-order p {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-order-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-order h3 {
+    margin: 0;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.order-tins {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.admin-order .order-notes {
+    padding: 8px 10px;
+    background: var(--light-caramel);
+    border-radius: 8px;
+}
+
+.order-phone {
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: underline;
+}
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.admin-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 15px;
+    color: var(--primary);
+    background: white;
+    border: 1px solid #8A9184;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.admin-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.order-toggle {
+    font-weight: bold;
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* הזמנה שכבר סופקה */
+
+.admin-order.delivered {
+    background: var(--light-olive);
+}
+
+.admin-order.delivered .order-name,
+.admin-order.delivered .order-address {
+    text-decoration: line-through;
+}
+
+.admin-order.delivered .order-toggle {
+    color: var(--primary);
+    background: transparent;
+}
+
+@media (max-width: 480px) {
+    .admin-summary {
+        gap: 8px;
+    }
+
+    .admin-summary dt {
+        font-size: 13px;
+    }
+
+    .admin-button {
+        padding: 8px 6px;
+        font-size: 14px;
+    }
+}
