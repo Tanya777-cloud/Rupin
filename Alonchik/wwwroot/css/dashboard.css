@@ -1,0 +1,37 @@
+/* ALONCHIK - Dashboard (אנליטיקות) */
+
+.dash-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dash-header h1 { font-size: 26px; margin: 0; }
+.dash-source { font-size: 13px; padding: 5px 12px; border-radius: 20px; background: var(--light-caramel); }
+
+.main-content section > h2 { font-size: 19px; margin: 28px 0 14px; }
+
+.dash-card { background: var(--cream); border-radius: 12px; padding: 18px; min-width: 0; }
+.dash-card h3 { font-size: 15px; margin: 0 0 16px; }
+
+.dash-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.dash-tiles .dash-card { display: flex; flex-direction: column; gap: 4px; }
+.dash-tiles span { font-size: 14px; }
+.dash-tiles strong { font-size: 32px; line-height: 1.1; }
+.dash-tiles small { color: #666C61; }
+
+.dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dash-grid-open { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+
+.dash-bar-row { padding: 6px 0; }
+.dash-bar-text { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+.dash-bar { height: 12px; background: #4F7F99; border-radius: 4px 0 0 4px; }
+.dash-bar-row:hover .dash-bar { background: #3D6880; }
+
+.dash-table-wrap { overflow-x: auto; }
+.dash-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dash-table th { color: #666C61; font-weight: normal; }
+.dash-table th, .dash-table td { padding: 7px 8px; text-align: right; border-bottom: 1px solid #ECE8DE; white-space: nowrap; }
+.dash-empty { color: #666C61; }
+
+@media (max-width: 900px) {
+    .dash-grid, .dash-grid-open { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+    .dash-tiles { grid-template-columns: minmax(0, 1fr); }
+}

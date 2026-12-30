@@ -1,0 +1,106 @@
+@using System.Globalization
+@model ForecastViewModel
+@{
+    ViewData["Title"] = "תחזית עבודה";
+    ViewData["ActiveSection"] = "forecast";
+    var hebrew = new CultureInfo("he-IL");
+    var max = Math.Max(Model.Hours.WorkDay, Model.Days.Max(d => d.Hours));
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/forecast.css" asp-append-version="true" />
+}
+
+<header class="fc-header">
+    <h1>תחזית עבודה</h1>
+    <p>מה מחכה לך בשבוע הקרוב, לפי ההודעות והמסמכים שאישרת.</p>
+</header>
+
+@if (TempData["Saved"] is int saved)
+{
+    <p class="fc-ok" role="status">נשמרו @saved עבודות.</p>
+}
+
+<section class="fc-card" aria-labelledby="add-title">
+    <h2 id="add-title">הוספת עבודות</h2>
+    <form asp-action="Read" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="fc-error"></div>
+        <label for="text">הדביקו הודעה מוואטסאפ. בין הודעה להודעה משאירים שורה ריקה.</label>
+        <textarea id="text" name="text" rows="6" maxlength="50000" data-sample="@Model.SampleText"></textarea>
+        <label for="document">או בחרו קובץ Word‏ (docx)</label>
+        <input id="document" name="document" type="file" accept=".docx" />
+        <div class="fc-actions">
+            <button type="submit" class="fc-button">זיהוי הפרטים</button>
+            <button type="button" id="sample" class="fc-link">מילוי הודעות לדוגמה (מומצאות)</button>
+        </div>
+    </form>
+</section>
+
+<section aria-labelledby="week-title">
+    <h2 id="week-title">@WebApplication1.Services.Forecast.WorkForecast.DaysAhead הימים הקרובים</h2>
+
+    <div class="fc-tiles">
+        <div class="fc-card"><span>התקנות</span><strong>@Model.Installations</strong></div>
+        <div class="fc-card"><span>תיקונים</span><strong>@Model.Repairs</strong></div>
+        <div class="fc-card"><span>תחזוקה</span><strong>@Model.Maintenance</strong></div>
+        <div class="fc-card"><span>שעות עבודה</span><strong>@Model.TotalHours.ToString("0.#")</strong></div>
+    </div>
+
+    <div class="fc-card">
+        @foreach (var day in Model.Days)
+        {
+            <div class="fc-day">
+                <span>@day.Date.ToString("dddd d.M", hebrew)</span>
+                <div>
+                    <div class="fc-bar @(day.Technicians > 1 ? "over" : "")" style="width: @((day.Hours / max * 100).ToString("0", CultureInfo.InvariantCulture))%"></div>
+                </div>
+                <span>
+                    @if (day.Jobs == 0)
+                    {
+                        <text>אין עבודות</text>
+                    }
+                    else
+                    {
+                        <strong>@(day.Technicians == 1 ? "טכנאי 1" : $"{day.Technicians} טכנאים")</strong>
+                        <small>@day.Hours.ToString("0.#") שעות</small>
+                    }
+                </span>
+            </div>
+        }
+        <p class="fc-note">
+            ההנחות: התקנה @Model.Hours.Installation שעות, תיקון @Model.Hours.Repair, תחזוקה @Model.Hours.Maintenance, ויום עבודה של @Model.Hours.WorkDay שעות לטכנאי.
+        </p>
+        <p class="fc-note">
+            @if (Model.WeeklyAverage is double average)
+            {
+                <text>לפי השבועות האחרונים, בממוצע @average.ToString("0.#") עבודות בשבוע.</text>
+            }
+            else
+            {
+                <text>התחזית כוללת רק עבודות שכבר אושרו. אחרי ארבעה שבועות של נתונים יוצג גם ממוצע שבועי.</text>
+            }
+        </p>
+    </div>
+</section>
+
+@if (Model.Unscheduled.Count > 0)
+{
+    <section class="fc-card" aria-labelledby="open-title">
+        <h2 id="open-title">ממתינות לתיאום מועד (@Model.Unscheduled.Count)</h2>
+        <partial name="_Jobs" model="Model.Unscheduled" />
+    </section>
+}
+
+<section class="fc-card" aria-labelledby="jobs-title">
+    <h2 id="jobs-title">עבודות מתוכננות</h2>
+    <partial name="_Jobs" model="Model.Upcoming" />
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById("sample").addEventListener("click", () => {
+            const box = document.getElementById("text");
+            box.value = box.dataset.sample;
+        });
+    </script>
+}

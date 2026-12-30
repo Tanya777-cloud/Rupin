@@ -1,0 +1,106 @@
+@using System.Globalization
+@model AnalyticsViewModel
+@{
+    ViewData["Title"] = "אנליטיקות";
+    ViewData["ActiveSection"] = "analytics";
+
+    string Score(double value) => value.ToString("0.0", CultureInfo.InvariantCulture);
+    string Percent(double value) => (value / 5 * 100).ToString("0.#", CultureInfo.InvariantCulture);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/analytics.css" asp-append-version="true" />
+}
+
+<section class="analytics-page">
+
+    <header class="analytics-header">
+        <h1>אנליטיקות</h1>
+        <p>שירותי מיזוג אוויר</p>
+    </header>
+
+    <div class="analytics-cards">
+
+        <div class="analytics-card card-open">
+            <h2>פניות פתוחות</h2>
+            @if (Model.OpenCount is int open)
+            {
+                <p class="analytics-number">@open</p>
+            }
+            else
+            {
+                <p class="analytics-empty">הנתונים לא זמינים כרגע</p>
+            }
+        </div>
+
+        <div class="analytics-card card-closed">
+            <h2>פניות סגורות</h2>
+            @if (Model.ClosedCount is int closed)
+            {
+                <p class="analytics-number">@closed</p>
+            }
+            else
+            {
+                <p class="analytics-empty">הנתונים לא זמינים כרגע</p>
+            }
+        </div>
+
+        <div class="analytics-card card-rating">
+            <h2>
+                דירוג שירות
+                @if (Model.RatingsAreSample)
+                {
+                    <span class="sample-tag">נתוני דוגמה</span>
+                }
+            </h2>
+            @if (Model.ServiceAverage is double average)
+            {
+                <p class="analytics-number">
+                    @Score(average)
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <span class="analytics-note">ממוצע מתוך 5</span>
+                </p>
+            }
+            else
+            {
+                <p class="analytics-empty">אין עדיין דירוגים</p>
+            }
+        </div>
+
+    </div>
+
+    <div class="analytics-card technicians-card">
+        <h2>
+            דירוג לפי טכנאי
+            @if (Model.RatingsAreSample)
+            {
+                <span class="sample-tag">נתוני דוגמה</span>
+            }
+        </h2>
+
+        @if (Model.Technicians.Count == 0)
+        {
+            <p class="analytics-empty">אין עדיין דירוגים</p>
+        }
+        else
+        {
+            <ul class="technicians-list">
+                @foreach (var technician in Model.Technicians)
+                {
+                    <li>
+                        <span class="technician-name">@technician.Name</span>
+                        <span class="technician-bar" aria-hidden="true">
+                            <span style="width: @Percent(technician.Average)%"></span>
+                        </span>
+                        <span class="technician-score">
+                            @Score(technician.Average)
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        </span>
+                        <span class="technician-count">@technician.Count דירוגים</span>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+
+</section>

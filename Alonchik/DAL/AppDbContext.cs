@@ -12,11 +12,17 @@ public class AppDbContext:DbContext
 
     public DbSet<Models.Product> Products { get; set; }
     public DbSet<Models.Fault> Faults { get; set; }
+    public DbSet<Models.WorkItem> WorkItems { get; set; }
     
         protected override void OnModelCreating(
         ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Models.WorkItem>()
+            .Property(w => w.Type)
+            .HasConversion<string>()
+            .HasMaxLength(20);
 
         modelBuilder.Entity<Models.Fault>()
             .Property(f => f.Type)
