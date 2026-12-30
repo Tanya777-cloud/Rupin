@@ -1,0 +1,92 @@
+@model WebApplication1.Models.Customer
+
+@{
+    ViewData["Title"] = "הוספת לקוח";
+}
+
+<link rel="stylesheet" href="~/css/customers.css"
+      asp-append-version="true" />
+
+<div class="customer-form-page">
+
+    <h1>הוספת לקוח חדש</h1>
+
+    <form class="customer-form-card"
+          asp-controller="Customer"
+          asp-action="Create"
+          method="post">
+
+        <div asp-validation-summary="All"></div>
+
+        <div class="customer-form-grid">
+
+            <div class="customer-form-field">
+                <label asp-for="FirstName">שם פרטי *</label>
+                <input asp-for="FirstName" />
+            </div>
+
+            <div class="customer-form-field">
+                <label asp-for="LastName">שם משפחה</label>
+                <input asp-for="LastName" />
+            </div>
+
+            <div class="customer-phone-grid customer-form-wide">
+
+                <div class="customer-form-field">
+                    <label asp-for="CountryCode">קידומת מדינה *</label>
+                    <input asp-for="CountryCode" type="tel" dir="ltr" />
+                </div>
+
+                <div class="customer-form-field">
+                    <label asp-for="AreaCode">קידומת טלפון</label>
+                    <input asp-for="AreaCode" type="tel" dir="ltr" />
+                </div>
+
+                <div class="customer-form-field">
+                    <label asp-for="PhoneNumber">מספר טלפון *</label>
+                    <input asp-for="PhoneNumber" type="tel" dir="ltr" />
+                </div>
+
+            </div>
+
+            <div class="customer-form-field customer-form-wide">
+                <label asp-for="Address">כתובת</label>
+                <input asp-for="Address" />
+            </div>
+
+            <div class="customer-form-field customer-form-wide">
+                <label asp-for="Notes">הערות</label>
+                <textarea asp-for="Notes"></textarea>
+            </div>
+
+            <fieldset class="customer-business-options customer-form-wide">
+
+                <legend>תחומי פעילות</legend>
+
+                <div class="customer-check">
+                    <input asp-for="IsACCustomer" />
+                    <label asp-for="IsACCustomer">מיזוג אוויר</label>
+                </div>
+
+                <div class="customer-check">
+                    <input asp-for="IsOliveOilCustomer" />
+                    <label asp-for="IsOliveOilCustomer">שמן זית</label>
+                </div>
+
+            </fieldset>
+
+        </div>
+
+        <div class="customer-form-actions">
+
+            <button type="submit">שמירה</button>
+
+            <a asp-controller="Customer" asp-action="Get">
+                ביטול
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

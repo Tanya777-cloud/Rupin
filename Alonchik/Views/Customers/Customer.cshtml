@@ -1,0 +1,131 @@
+﻿@model List<WebApplication1.Models.Customer>
+@{
+    ViewData["Title"] = "ניהול לקוחות";
+}
+
+<link rel="stylesheet" href="~/css/customers.css"
+      asp-append-version="true" />
+
+<div class="customers-page" dir="rtl">
+
+    <div class="customers-header">
+        <h1>ניהול לקוחות</h1>
+            <a asp-controller="Customer" asp-action="Create">
+                + הוספת לקוח
+            </a>
+    </div>
+
+    <form class="customers-filters"
+        asp-controller="Customer"
+        asp-action="Get"
+        method="get">
+
+        <input type="search"
+            name="search"
+            value="@(ViewData["Search"])"
+            placeholder="חיפוש לפי שם או טלפון" />
+
+        <select name="business">
+
+        <option value="">
+            כל תחומי הפעילות
+        </option>
+
+        <option value="ac"
+                selected="@(ViewData["Business"]?.ToString() == "ac")">
+            מיזוג אוויר
+        </option>
+
+        <option value="olive"
+                selected="@(ViewData["Business"]?.ToString() == "olive")">
+            שמן זית
+        </option>
+
+        <option value="both"
+                selected="@(ViewData["Business"]?.ToString() == "both")">
+            שני העסקים
+        </option>
+
+        <option value="none"
+                selected="@(ViewData["Business"]?.ToString() == "none")">
+            ללא שיוך
+        </option>
+
+    </select>
+
+        <button type="submit">חיפוש</button>
+
+        <a asp-controller="Customer" asp-action="Get">
+            ניקוי
+        </a>
+
+    </form>
+    <div class="customers-table-container">
+
+        <table class="customers-table">
+            <thead>
+                <tr>
+                    <th>שם הלקוח</th>
+                    <th>טלפון</th>
+                    <th>כתובת</th>
+                    <th>תחום עסקי</th>
+                    <th>פעולות</th>
+                </tr>
+            </thead>
+
+<tbody>
+    @if (Model.Count == 0)
+    {
+        <tr>
+            <td colspan="5">אין לקוחות להצגה</td>
+        </tr>
+    }
+    else
+    {
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.FirstName @customer.LastName</td>
+
+                <td dir="ltr">
+                    +@customer.CountryCode @customer.AreaCode @customer.PhoneNumber
+                </td>
+
+                <td>@customer.Address</td>
+
+                <td>
+                    @if (customer.IsACCustomer && customer.IsOliveOilCustomer)
+                    {
+                        <span>שני העסקים</span>
+                    }
+                    else if (customer.IsACCustomer)
+                    {
+                        <span>מיזוג אוויר</span>
+                    }
+                    else if (customer.IsOliveOilCustomer)
+                    {
+                        <span>שמן זית</span>
+                    }
+                    else
+                    {
+                        <span>ללא שיוך</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-controller="Customer"
+                        asp-action="Edit"
+                        asp-route-id="@customer.Id">
+                            עריכה
+                    </a>
+                    <button type="button" disabled>מחיקה</button>
+                </td>
+            </tr>
+        }
+    }
+</tbody>
+        </table>
+
+    </div>
+
+</div>
