@@ -55,7 +55,57 @@
         <h2 class="faults-table-title">
             רשימת הזמנות שירות</h2>
         <p class="faults-table-subtitle">
-            ניהול ומעקב אחר הזמנות השירות במערכת</p>    
+            ניהול ומעקב אחר הזמנות השירות במערכת</p> 
+        
+        <div class="faults-filters">
+
+            <input type="search"
+                id="serviceOrderSearch"
+                class="faults-filter-input"
+                placeholder="חיפוש הזמנת שירות..."
+                aria-label="חיפוש הזמנת שירות" />
+
+            <select id="serviceOrderStatusFilter"
+                    class="faults-filter-input"
+                    aria-label="סינון לפי סטטוס">
+
+                <option value="">כל הסטטוסים</option>
+
+                @foreach (var status in Enum.GetValues<FaultStatus>())
+                {
+                    <option value="@status">
+                        @GetStatusText(status)
+                    </option>
+                }
+            </select>
+
+            <select id="serviceOrderTypeFilter"
+                    class="faults-filter-input"
+                    aria-label="סינון לפי סוג שירות">
+
+                <option value="">כל סוגי השירות</option>
+
+                @foreach (var type in Enum.GetValues<ServiceType>())
+                {
+                    <option value="@type">
+                        @GetServiceTypeText(type)
+                    </option>
+                }
+
+            </select>
+
+            <button type="button"
+                    id="resetServiceOrderFilters"
+                    class="btn btn-outline">
+                איפוס
+            </button>
+
+        </div>
+
+        <p id="serviceOrdersResultCount" aria-live="polite">
+            מציג @Model.Count מתוך @Model.Count הזמנות שירות
+        </p>   
+
         @if (Model.Count == 0)
         {
             <div class="faults-empty">
@@ -65,7 +115,7 @@
         else
         {
             <div class="faults-table-wrapper" dir="rtl">
-                <table class="faults-table">
+                <table id="serviceOrdersTable" class="faults-table">
                     <thead>
                         <tr>
                             <th>מספר הזמנה</th>
@@ -82,7 +132,8 @@
                     <tbody>
                         @foreach (var fault in Model)
                         {
-                            <tr>
+                            <tr data-status="@fault.Status"
+                                data-service-type="@fault.Type">
                                 <td> 
                                     <strong> #@fault.OrderId </strong>
                                 </td>
@@ -102,9 +153,21 @@
                     </tbody>
                 </table>
             </div>
+            <p id="noServiceOrdersResults"
+               class="faults-empty-state"
+               aria-live="polite"
+               hidden>
+                לא נמצאו הזמנות שירות התואמות לחיפוש.
+            </p>
+            
         }
     </section>
 </section>
+
+<script src="~/js/faults.js"
+        asp-append-version="true"
+        defer>
+</script>
 
 @functions {
 
