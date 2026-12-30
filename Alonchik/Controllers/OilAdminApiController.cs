@@ -53,6 +53,29 @@ public class OilAdminApiController : Controller
         return Ok(_orderService.GetDeliveries(includeDelivered));
     }
 
+    // PATCH /api/admin/orders/5
+    // מסמן הזמנה כסופקה (delivered) או מבטל את הסימון (new)
+    [HttpPatch("/api/admin/orders/{id:int}")]
+    public IActionResult UpdateStatus(int id, [FromBody] UpdateStatusRequest? request)
+    {
+        if (!IsLoggedIn())
+        {
+            return Unauthorized(CreateError("יש להיכנס למערכת"));
+        }
+
+        if (request == null || !_orderService.IsValidStatus(request.Status))
+        {
+            return BadRequest(CreateError("הסטטוס יכול להיות רק new או delivered"));
+        }
+
+        if (!_orderService.UpdateStatus(id, request.Status!))
+        {
+            return NotFound(CreateError("ההזמנה לא נמצאה"));
+        }
+
+        return Ok(new { orderId = id, status = request.Status });
+    }
+
     // הדף מצרף לכל בקשה כותרת: "Authorization: Bearer <הכרטיס>".
     // בלי כרטיס תקף לא מחזירים שום פרט של לקוח.
     private bool IsLoggedIn()

@@ -77,6 +77,23 @@ public class OilOrderRepository
         }
     }
 
+    // משנה את הסטטוס של הזמנה. מחזיר false אם אין הזמנה עם המספר הזה.
+    public bool UpdateStatus(int orderId, string status, DateTime? deliveredAt)
+    {
+        lock (dataLock)
+        {
+            OilOrder? order = orders.FirstOrDefault(o => o.OrderId == orderId);
+            if (order == null)
+            {
+                return false;
+            }
+
+            order.Status = status;
+            order.DeliveredAt = deliveredAt;
+            return true;
+        }
+    }
+
     // מחזיר לקוח לפי טלפון, או null אם אין כזה
     public OilCustomer? GetCustomerByPhone(string phone)
     {

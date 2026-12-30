@@ -57,4 +57,7 @@ public class OilOrder
     public string? DeliveryNotes { get; set; }
     public string Status { get; set; } = "new";
     public DateTime OrderDate { get; set; }
+
+    // מתי ההזמנה סופקה. ריק כל עוד היא לא סופקה.
+    public DateTime? DeliveredAt { get; set; }
 }

@@ -174,6 +174,26 @@ public class OilOrderService
             .ToList();
     }
 
+    // רק שני הסטטוסים האלה מותרים
+    public bool IsValidStatus(string? status)
+    {
+        return status == "new" || status == "delivered";
+    }
+
+    // מסמנת הזמנה כסופקה, או מבטלת את הסימון.
+    // קוראים לה רק אחרי IsValidStatus. מחזירה false אם אין הזמנה כזאת.
+    public bool UpdateStatus(int orderId, string status)
+    {
+        // כשמסמנים "סופק" שומרים מתי. כשמבטלים, מוחקים את התאריך.
+        DateTime? deliveredAt = null;
+        if (status == "delivered")
+        {
+            deliveredAt = DateTime.Now;
+        }
+
+        return _repository.UpdateStatus(orderId, status, deliveredAt);
+    }
+
     // המספר שבתחילת מספר הבית: "12א" הופך ל-12.
     // בלי זה, בית 10 היה מופיע לפני בית 2, כי הם שמורים כטקסט.
     private static long GetHouseNumberDigits(string houseNumber)

@@ -10,6 +10,13 @@ public class LoginRequest
     public string? Password { get; set; }
 }
 
+// מה שהדף שולח כשאלון לוחץ "סופק" או מבטל את הסימון
+public class UpdateStatusRequest
+{
+    // delivered = סופק, new = עוד לא סופק
+    public string? Status { get; set; }
+}
+
 // שורה אחת ברשימת החלוקה של אלון.
 // השמות זהים למה שהדף של נטע מצפה לקבל.
 public class DeliveryItem
