@@ -64,7 +64,7 @@
 
                 <a asp-controller="Home"
                    asp-action="Index"
-                   class="nav-item active">
+                   class="nav-item @(ViewData["ActiveSection"] == null ? "active" : "")">
                     <i class="fa-solid fa-house"></i>
                     <span>בית</span>
                 </a>
@@ -84,12 +84,14 @@
 
                 <a asp-controller="Faults"
                    asp-action="Faults"
-                    class="nav-item">
+                    class="nav-item @(ViewData["ActiveSection"]?.ToString() == "faults" ? "active" : "")">
                     <i class="fa-solid fa-wrench"></i>
                     <span>תקלות</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a asp-controller="OilAdmin"
+                   asp-action="Index"
+                   class="nav-item @(ViewData["ActiveSection"]?.ToString() == "orders" ? "active" : "")">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span>הזמנות</span>
                 </a>
