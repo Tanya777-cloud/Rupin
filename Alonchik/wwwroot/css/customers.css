@@ -1,4 +1,6 @@
-/* General page layout */
+/* ========================================
+   1. Customers list page
+   ======================================== */
 
 .customers-page {
     direction: rtl;
@@ -191,11 +193,202 @@
     color: #747b73;
 }
 
-/* Responsive layout */
+
+/* ========================================
+   2. Customer creation and editing forms
+   ======================================== */
+
+.customer-form-page {
+    direction: rtl;
+    text-align: right;
+    color: #26392e;
+}
+
+.customer-form-page h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Form card */
+
+.customer-form-page .customer-form-card {
+    background-color: #ffffff;
+    border: 1px solid #deded6;
+    border-radius: 20px;
+    padding: 28px;
+    max-width: 950px;
+    box-sizing: border-box;
+}
+
+/* Form grid */
+
+.customer-form-page .customer-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.customer-form-page .customer-form-wide {
+    grid-column: 1 / -1;
+}
+
+/* Form fields */
+
+.customer-form-page .customer-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.customer-form-page label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #26392e;
+}
+
+.customer-form-page input:not([type="checkbox"]),
+.customer-form-page textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #deded6;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #26392e;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.customer-form-page input:focus,
+.customer-form-page textarea:focus {
+    outline: 2px solid #62855d;
+    outline-offset: 2px;
+}
+
+.customer-form-page textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Phone fields */
+
+.customer-form-page .customer-phone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 12px;
+}
+
+/* Business types */
+
+.customer-form-page .customer-business-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.customer-form-page .customer-business-options legend {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.customer-form-page .customer-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background-color: #f7f8f4;
+    border: 1px solid #deded6;
+    border-radius: 10px;
+}
+
+.customer-form-page input[type="checkbox"] {
+    accent-color: #35553b;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Form actions */
+
+.customer-form-page .customer-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #deded6;
+}
+
+.customer-form-page .customer-form-actions button,
+.customer-form-page .customer-form-actions a {
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.customer-form-page .customer-form-actions button {
+    background-color: #35553b;
+    border: 1px solid #35553b;
+    color: #ffffff;
+}
+
+.customer-form-page .customer-form-actions button:hover {
+    background-color: #26392e;
+}
+
+.customer-form-page .customer-form-actions a {
+    background-color: #ffffff;
+    border: 1px solid #deded6;
+    color: #35553b;
+}
+
+/* Validation messages */
+
+.customer-form-page .validation-summary-valid {
+    display: none;
+}
+
+.customer-form-page .validation-summary-errors {
+    background-color: #f8e0e0;
+    color: #a53c3c;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.customer-form-page .input-validation-error {
+    border-color: #a53c3c;
+}
+
+
+/* ========================================
+   3. Responsive layout
+   ======================================== */
 
 @media (max-width: 1024px) {
     .customers-page .customers-filters {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .customer-form-page .customer-form-grid,
+    .customer-form-page .customer-phone-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-form-page .customer-form-card {
+        padding: 18px;
     }
 }
 
