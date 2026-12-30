@@ -188,6 +188,59 @@
     color: #a53c3c;
 }
 
+/* Service orders summary */
+
+.faults-page .faults-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+
+/* Summary cards */
+
+.faults-page .faults-summary-card {
+    background-color: #ffffff;
+    border: 1px solid #deded6;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.faults-page .faults-summary-card p {
+    color: #747b73;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.faults-page .faults-summary-card h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+
+/* Summary colors */
+
+.faults-page .summary-new h2 {
+    color: #315e91;
+}
+
+.faults-page .summary-approved h2 {
+    color: #35553b;
+}
+
+.faults-page .summary-progress h2 {
+    color: #6a4899;
+}
+
+.faults-page .summary-completed h2 {
+    color: #27654b;
+}
+
+
+
+
 /* Responsive layout */
 
 @media (max-width: 768px) {
@@ -208,5 +261,18 @@
     .faults-page .faults-table th,
     .faults-page .faults-table td {
         padding: 12px;
+    }
+}
+/* Responsive summary cards */
+
+@media (max-width: 1024px) {
+    .faults-page .faults-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .faults-page .faults-summary {
+        grid-template-columns: 1fr;
     }
 }

@@ -24,6 +24,33 @@
                     onclick="openModal('quickNewOrderModal')">+ הזמנת שירות חדשה</button>
         </div>
     </header>
+    <section class="faults-summary">
+
+    <div class="faults-summary-card summary-new">
+        <p>הזמנות שירות חדשות</p>
+
+        <h2>@ViewData["NewServiceOrdersCount"]</h2>
+    </div>
+
+    <div class="faults-summary-card summary-approved">
+        <p>הזמנות שירות מאושרות</p>
+
+        <h2>@ViewData["ApprovedServiceOrdersCount"]</h2>
+    </div>
+
+    <div class="faults-summary-card summary-progress">
+        <p>הזמנות שירות בטיפול</p>
+
+        <h2>@ViewData["InProgressServiceOrdersCount"]</h2>
+    </div>
+
+    <div class="faults-summary-card summary-completed">
+        <p>הזמנות שירות שהושלמו</p>
+
+        <h2>@ViewData["CompletedServiceOrdersCount"]</h2>
+    </div>
+
+</section>
     <section class="faults-table-card">
         <h2 class="faults-table-title">
             רשימת הזמנות שירות</h2>
