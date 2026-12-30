@@ -45,6 +45,15 @@ public class OilAdminService
         return CreateToken();
     }
 
+    // בודקת אם הכרטיס הוא כרטיס שחילקנו, ושעוד לא פג התוקף שלו
+    public bool IsTokenValid(string token)
+    {
+        lock (tokensLock)
+        {
+            return tokens.TryGetValue(token, out DateTime validUntil) && validUntil > DateTime.UtcNow;
+        }
+    }
+
     // ממציאה קוד ארוך ואקראי, ושומרת עד מתי הוא תקף
     private static string CreateToken()
     {

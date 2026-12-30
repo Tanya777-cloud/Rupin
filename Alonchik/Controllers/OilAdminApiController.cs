@@ -9,11 +9,13 @@ namespace WebApplication1.Controllers;
 public class OilAdminApiController : Controller
 {
     private readonly OilAdminService _service;
+    private readonly OilOrderService _orderService;
 
     public OilAdminApiController(IWebHostEnvironment environment)
     {
         // יוצרים כאן בעצמנו, כדי לא לשנות בינתיים את Program.cs המשותף
         _service = new OilAdminService(new OilAdminRepository(environment.IsDevelopment()));
+        _orderService = new OilOrderService(new OilOrderRepository());
     }
 
     // POST /api/admin/login
@@ -34,6 +36,36 @@ public class OilAdminApiController : Controller
         }
 
         return Ok(new { token });
+    }
+
+    // GET /api/admin/deliveries
+    // עם ?includeDelivered=true חוזרות גם הזמנות שכבר סופקו.
+    // NoStore: הדפדפן לא שומר עותק, כי יש כאן פרטים של לקוחות.
+    [HttpGet("/api/admin/deliveries")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult GetDeliveries(bool includeDelivered = false)
+    {
+        if (!IsLoggedIn())
+        {
+            return Unauthorized(CreateError("יש להיכנס למערכת"));
+        }
+
+        return Ok(_orderService.GetDeliveries(includeDelivered));
+    }
+
+    // הדף מצרף לכל בקשה כותרת: "Authorization: Bearer <הכרטיס>".
+    // בלי כרטיס תקף לא מחזירים שום פרט של לקוח.
+    private bool IsLoggedIn()
+    {
+        const string prefix = "Bearer ";
+        string header = Request.Headers.Authorization.ToString();
+
+        if (!header.StartsWith(prefix))
+        {
+            return false;
+        }
+
+        return _service.IsTokenValid(header.Substring(prefix.Length));
     }
 
     // אותו מבנה שגיאה כמו בקבלת הזמנה

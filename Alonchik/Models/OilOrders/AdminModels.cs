@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace WebApplication1.Models.OilOrders;
 
 // מה שדף הכניסה שולח לשרת.
@@ -6,6 +8,25 @@ public class LoginRequest
 {
     public string? Username { get; set; }
     public string? Password { get; set; }
+}
+
+// שורה אחת ברשימת החלוקה של אלון.
+// השמות זהים למה שהדף של נטע מצפה לקבל.
+public class DeliveryItem
+{
+    public int OrderId { get; set; }
+    public string FullName { get; set; } = string.Empty;
+    public string Phone { get; set; } = string.Empty;
+    public string CityName { get; set; } = string.Empty;
+    public string Street { get; set; } = string.Empty;
+    public string HouseNumber { get; set; } = string.Empty;
+    public string? DeliveryNotes { get; set; }
+    public int TinQuantity { get; set; }
+    public string Status { get; set; } = string.Empty;
+
+    // משמש רק למיון בשרת, ולא נשלח לדף
+    [JsonIgnore]
+    public int RouteOrder { get; set; }
 }
 
 // מנהל שמותר לו להיכנס
