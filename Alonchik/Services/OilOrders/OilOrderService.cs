@@ -112,16 +112,16 @@ public class OilOrderService
         OilCustomer customer = new()
         {
             Phone = request.Phone!,
-            FullName = request.FullName!,
-            CityId = request.CityId!.Value,
-            Street = request.Street!,
-            HouseNumber = request.HouseNumber!
+            FullName = request.FullName!
         };
 
         // פרטי ההזמנה
         OilOrder order = new()
         {
             CustomerPhone = request.Phone!,
+            CityId = request.CityId!.Value,
+            Street = request.Street!,
+            HouseNumber = request.HouseNumber!,
             TinQuantity = request.TinQuantity!.Value,
             DeliveryNotes = request.DeliveryNotes,
             Status = "new",
@@ -129,6 +129,88 @@ public class OilOrderService
         };
 
         return _repository.SaveOrder(customer, order);
+    }
+
+    // רשימת החלוקה של אלון, מסודרת לפי הדרך שלו.
+    // includeDelivered: האם להחזיר גם הזמנות שכבר סופקו.
+    public List<DeliveryItem> GetDeliveries(bool includeDelivered)
+    {
+        List<DeliveryItem> deliveries = new();
+
+        foreach (OilOrder order in _repository.GetOrders())
+        {
+            // מדלגים על מה שסופק, אלא אם ביקשו לראות גם אותו
+            if (order.Status == "delivered" && !includeDelivered)
+            {
+                continue;
+            }
+
+            // מחברים להזמנה את פרטי הלקוח ואת העיר
+            OilCustomer customer = _repository.GetCustomerByPhone(order.CustomerPhone)!;
+            City city = _repository.GetCityById(order.CityId)!;
+
+            deliveries.Add(new DeliveryItem
+            {
+                OrderId = order.OrderId,
+                FullName = customer.FullName,
+                Phone = customer.Phone,
+                CityName = city.Name,
+                RouteOrder = city.RouteOrder,
+                Street = order.Street,
+                HouseNumber = order.HouseNumber,
+                DeliveryNotes = order.DeliveryNotes,
+                TinQuantity = order.TinQuantity,
+                Status = order.Status
+            });
+        }
+
+        // קודם לפי סדר הנסיעה בין הערים, אחר כך לפי רחוב ומספר בית
+        return deliveries
+            .OrderBy(d => d.RouteOrder)
+            .ThenBy(d => d.Street, StringComparer.InvariantCulture)
+            .ThenBy(d => GetHouseNumberDigits(d.HouseNumber))
+            .ThenBy(d => d.HouseNumber, StringComparer.InvariantCulture)
+            .ThenBy(d => d.OrderId)
+            .ToList();
+    }
+
+    // רק שני הסטטוסים האלה מותרים
+    public bool IsValidStatus(string? status)
+    {
+        return status == "new" || status == "delivered";
+    }
+
+    // מסמנת הזמנה כסופקה, או מבטלת את הסימון.
+    // קוראים לה רק אחרי IsValidStatus. מחזירה false אם אין הזמנה כזאת.
+    public bool UpdateStatus(int orderId, string status)
+    {
+        // כשמסמנים "סופק" שומרים מתי. כשמבטלים, מוחקים את התאריך.
+        DateTime? deliveredAt = null;
+        if (status == "delivered")
+        {
+            deliveredAt = DateTime.Now;
+        }
+
+        return _repository.UpdateStatus(orderId, status, deliveredAt);
+    }
+
+    // המספר שבתחילת מספר הבית: "12א" הופך ל-12.
+    // בלי זה, בית 10 היה מופיע לפני בית 2, כי הם שמורים כטקסט.
+    private static long GetHouseNumberDigits(string houseNumber)
+    {
+        long number = 0;
+
+        foreach (char c in houseNumber)
+        {
+            if (c < '0' || c > '9')
+            {
+                break;
+            }
+
+            number = number * 10 + (c - '0');
+        }
+
+        return number;
     }
 
     // הכתובת כטקסט אחד, להודעת האישור ללקוח

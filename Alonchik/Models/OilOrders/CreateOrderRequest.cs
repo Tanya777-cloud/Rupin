@@ -37,9 +37,6 @@ public class OilCustomer
 {
     public string Phone { get; set; } = string.Empty;
     public string FullName { get; set; } = string.Empty;
-    public int CityId { get; set; }
-    public string Street { get; set; } = string.Empty;
-    public string HouseNumber { get; set; } = string.Empty;
 }
 
 // הזמנה שנשמרה
@@ -50,8 +47,17 @@ public class OilOrder
     // הקישור ללקוח
     public string CustomerPhone { get; set; } = string.Empty;
 
+    // הכתובת שמורה בהזמנה ולא אצל הלקוח.
+    // כך הזמנה חדשה לכתובת אחרת לא משנה הזמנות קודמות.
+    public int CityId { get; set; }
+    public string Street { get; set; } = string.Empty;
+    public string HouseNumber { get; set; } = string.Empty;
+
     public int TinQuantity { get; set; }
     public string? DeliveryNotes { get; set; }
     public string Status { get; set; } = "new";
     public DateTime OrderDate { get; set; }
+
+    // מתי ההזמנה סופקה. ריק כל עוד היא לא סופקה.
+    public DateTime? DeliveredAt { get; set; }
 }

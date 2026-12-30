@@ -55,11 +55,8 @@ public class OilOrderRepository
             }
             else
             {
-                // לקוח חוזר: מעדכנים את הפרטים שלו
+                // לקוח חוזר: מעדכנים את השם שלו
                 existing.FullName = customer.FullName;
-                existing.CityId = customer.CityId;
-                existing.Street = customer.Street;
-                existing.HouseNumber = customer.HouseNumber;
             }
 
             // נותנים להזמנה את המספר הבא
@@ -68,6 +65,41 @@ public class OilOrderRepository
 
             orders.Add(order);
             return order;
+        }
+    }
+
+    // מחזיר עותק של רשימת ההזמנות, כדי שהזמנה חדשה לא תפריע למי שעובר עליה
+    public List<OilOrder> GetOrders()
+    {
+        lock (dataLock)
+        {
+            return orders.ToList();
+        }
+    }
+
+    // משנה את הסטטוס של הזמנה. מחזיר false אם אין הזמנה עם המספר הזה.
+    public bool UpdateStatus(int orderId, string status, DateTime? deliveredAt)
+    {
+        lock (dataLock)
+        {
+            OilOrder? order = orders.FirstOrDefault(o => o.OrderId == orderId);
+            if (order == null)
+            {
+                return false;
+            }
+
+            order.Status = status;
+            order.DeliveredAt = deliveredAt;
+            return true;
+        }
+    }
+
+    // מחזיר לקוח לפי טלפון, או null אם אין כזה
+    public OilCustomer? GetCustomerByPhone(string phone)
+    {
+        lock (dataLock)
+        {
+            return customers.FirstOrDefault(c => c.Phone == phone);
         }
     }
 }
