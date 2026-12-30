@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var isAnalytics = ViewData["ActiveSection"] as string == "analytics";
+}
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
     <meta charset="utf-8" />
@@ -64,7 +67,7 @@
 
                 <a asp-controller="Home"
                    asp-action="Index"
-                   class="nav-item active">
+                   class="nav-item @(isAnalytics ? "" : "active")">
                     <i class="fa-solid fa-house"></i>
                     <span>בית</span>
                 </a>
@@ -97,7 +100,9 @@
                     <span>קטלוג</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a asp-controller="Analytics"
+                   asp-action="Index"
+                   class="nav-item @(isAnalytics ? "active" : "")">
                     <i class="fa-solid fa-chart-line"></i>
                     <span>אנליטיקות</span>
                 </a>

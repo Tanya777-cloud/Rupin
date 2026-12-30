@@ -8,6 +8,7 @@ builder.Services.AddControllersWithViews();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<WebApplication1.DAL.AppDbContext>(options =>
     options.UseOracle(connectionString));
+builder.Services.AddSingleton<WebApplication1.Services.IRatingsSource, WebApplication1.Services.SampleRatingsSource>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
