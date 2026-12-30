@@ -24,6 +24,7 @@ const input = document.getElementById("cityInput");
 const toggle = document.getElementById("cityToggle");
 const options = document.getElementById("cityOptions");
 const result = document.getElementById("areaResult");
+const resetButton = document.getElementById("areaReset");
 const actions = document.getElementById("areaActions");
 const whatsapp = document.getElementById("areaWhatsapp");
 const inquiry = document.getElementById("areaInquiry");
@@ -94,6 +95,7 @@ function openOptions(query = "") {
 function clearResult() {
     result.textContent = "";
     result.classList.remove("is-served");
+    resetButton.hidden = true;
 
     actions.hidden = true;
     whatsapp.removeAttribute("href");
@@ -137,6 +139,7 @@ form.addEventListener("submit", (event) => {
     }
 
     const city = cityByName.get(enteredCity);
+    resetButton.hidden = false;
 
     if (!city) {
         resetMap();
@@ -168,6 +171,14 @@ form.addEventListener("submit", (event) => {
     whatsapp.href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
     actions.hidden = false;
     updateMap(city);
+});
+
+resetButton.addEventListener("click", () => {
+    input.value = "";
+    closeOptions();
+    clearResult();
+    resetMap();
+    input.focus();
 });
 
 input.addEventListener("input", () => {
@@ -276,7 +287,7 @@ function initBrandCarousel() {
         }
 
         if (position === brands.length) {
-            // Reset to the matching original items without a visible jump.
+            // Reset to the original items without a visible jump.
             viewport.classList.remove("is-sliding");
             setPosition(0);
             track.getBoundingClientRect();
