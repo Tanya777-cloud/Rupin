@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using WebApplication1.DAL;
 
 namespace Alonchik.Controllers
 {
@@ -12,21 +13,26 @@ namespace Alonchik.Controllers
     public class FaultsController : Controller
     {
         private readonly ILogger<FaultsController> _logger;
+        private readonly AppDbContext _context;
 
-        public FaultsController(ILogger<FaultsController> logger)
+         public FaultsController(ILogger<FaultsController> logger,
+                          AppDbContext context)
         {
             _logger = logger;
+            _context = context;
+
         }
 
+
+        [HttpGet]
         public IActionResult Faults()
         {
-            return View();
+            var faults = _context.Faults.ToList();
+
+            return View(faults);
         }
 
-        // [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        // public IActionResult Error()
-        // {
-        //     return View("Error!");
-        // }
+   
     }
 }
+
