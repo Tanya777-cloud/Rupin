@@ -842,3 +842,34 @@ section[id] {
         transition: none;
     }
 }
+.city-field {
+    border-radius: 8px;
+}
+
+    .city-field:focus-within {
+        outline: 3px solid #2873b4;
+        outline-offset: 3px;
+    }
+
+    .city-field input:focus-visible {
+        outline: none;
+    }
+
+    .city-field .city-toggle:focus-visible {
+        outline: 2px solid #2873b4;
+        outline-offset: -4px;
+    }
+
+.area-reset {
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
