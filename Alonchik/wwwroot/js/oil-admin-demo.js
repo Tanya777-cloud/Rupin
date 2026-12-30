@@ -39,7 +39,7 @@ if (new URLSearchParams(location.search).has("demo")) {
 
     const note = document.createElement("p");
     note.className = "oil-form-error";
-    note.style.margin = "0";
+    note.style.margin = "0 0 18px";
     note.textContent = "נתוני דוגמה בלבד. כניסה: alon, סיסמה: demo";
-    document.querySelector(".oil-header").after(note);
+    document.querySelector(".admin-page").prepend(note);
 }

@@ -1,40 +1,31 @@
 @{
-    // בלי התפריט הצדדי, כדי שיהיה נוח לאלון לעבוד מהטלפון בזמן החלוקה
-    Layout = null;
+    // המסגרת והתפריט הצדדי מגיעים מ-_Layout.cshtml של צוות 7
+    ViewData["Title"] = "רשימת חלוקה";
+    ViewData["ActiveSection"] = "orders";
 }
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <title>רשימת חלוקה - ALONCHIK</title>
 
-    <!-- oil-order.css הוא העיצוב המשותף עם טופס ההזמנה, oil-admin.css מוסיף את מה שמיוחד לדף הזה -->
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+@section Styles {
+    <!-- home.css של צוות 7 נותן את הבאנר, האייקונים ושדות הטופס -->
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/oil-order.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/oil-admin.css" asp-append-version="true" />
-</head>
-<body>
+}
 
-    <header class="oil-header">
-        <strong>ALONCHIK</strong>
-        <span>ניהול הזמנות שמן</span>
-        <button type="button" id="logout" class="admin-logout" hidden>יציאה</button>
-    </header>
+<div class="admin-page">
 
-    <!-- מסך 3: כניסת אדמין -->
-    <main id="login-screen" class="oil-main" hidden>
+    <!-- מסך 3: כניסת אדמין. התפריט הצדדי מוסתר עד שנכנסים. -->
+    <div id="login-screen" class="admin-login" hidden>
         <section class="oil-card">
+            <div class="quick-icon customers-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
             <h1>כניסת מנהל</h1>
 
             <form id="login-form" novalidate>
-                <div class="oil-field">
+                <div class="form-group">
                     <label for="username">שם משתמש</label>
                     <input id="username" type="text" autocomplete="username" autocapitalize="none" dir="ltr" />
                 </div>
 
-                <div class="oil-field">
+                <div class="form-group">
                     <label for="password">סיסמה</label>
                     <input id="password" type="password" autocomplete="current-password" dir="ltr" />
                 </div>
@@ -44,16 +35,32 @@
                 <button type="submit" id="login-button" class="btn-primary oil-submit">כניסה</button>
             </form>
         </section>
-    </main>
+    </div>
 
     <!-- מסך 4: רשימת חלוקה -->
-    <main id="list-screen" class="oil-main admin-main" hidden>
-        <h1 id="list-title" class="admin-title" tabindex="-1">רשימת חלוקה</h1>
+    <div id="list-screen" hidden>
+
+        <section class="welcome-banner admin-banner">
+            <div class="welcome-text">
+                <h1 id="list-title" tabindex="-1">רשימת חלוקה</h1>
+                <p>כמה להעמיס, לאן לנסוע ואיך להגיע.</p>
+            </div>
+            <button type="button" id="logout" class="admin-button" hidden>יציאה</button>
+        </section>
 
         <dl class="admin-summary">
-            <div><dt>הזמנות לחלוקה</dt><dd id="sum-orders">–</dd></div>
-            <div><dt>פחים להעמיס</dt><dd id="sum-tins">–</dd></div>
-            <div><dt>ערים</dt><dd id="sum-cities">–</dd></div>
+            <div>
+                <dt><span class="quick-icon orders-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>הזמנות לחלוקה</dt>
+                <dd id="sum-orders">–</dd>
+            </div>
+            <div>
+                <dt><span class="quick-icon customers-icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span>פחים להעמיס</dt>
+                <dd id="sum-tins">–</dd>
+            </div>
+            <div>
+                <dt><span class="quick-icon faults-icon"><i class="fa-solid fa-truck" aria-hidden="true"></i></span>ערים</dt>
+                <dd id="sum-cities">–</dd>
+            </div>
         </dl>
 
         <div class="admin-toolbar">
@@ -64,30 +71,31 @@
         <p id="list-error" class="oil-form-error" role="alert" hidden></p>
         <p id="list-message" class="oil-card admin-message" role="status" hidden></p>
         <div id="cities"></div>
-    </main>
+    </div>
+</div>
 
-    <!-- תבנית של הזמנה אחת. הקוד משכפל אותה לכל הזמנה. -->
-    <template id="order-template">
-        <article class="oil-card admin-order">
-            <div class="admin-order-top">
-                <h3 class="order-name"></h3>
-                <span class="order-tins"></span>
-            </div>
-            <p class="order-address"></p>
-            <p class="order-notes"></p>
-            <p><a class="order-phone" dir="ltr"></a></p>
-            <div class="admin-actions">
-                <a class="admin-button order-maps" target="_blank" rel="noopener">Google Maps</a>
-                <a class="admin-button order-waze" target="_blank" rel="noopener">Waze</a>
-                <button type="button" class="admin-button order-toggle"></button>
-            </div>
-        </article>
-    </template>
+<!-- תבנית של הזמנה אחת. הקוד משכפל אותה לכל הזמנה. -->
+<template id="order-template">
+    <article class="oil-card admin-order">
+        <div class="admin-order-top">
+            <h3 class="order-name"></h3>
+            <span class="order-tins"></span>
+        </div>
+        <p class="order-address"></p>
+        <p class="order-notes"></p>
+        <p><a class="order-phone" dir="ltr"></a></p>
+        <div class="admin-actions">
+            <a class="admin-button order-maps" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Google Maps</a>
+            <a class="admin-button order-waze" target="_blank" rel="noopener"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i> Waze</a>
+            <button type="button" class="admin-button order-toggle"></button>
+        </div>
+    </article>
+</template>
 
+@section Scripts {
     <!-- נתוני דוגמה, רק בזמן פיתוח ורק בכתובת /admin?demo -->
     <environment include="Development">
         <script src="~/js/oil-admin-demo.js" asp-append-version="true"></script>
     </environment>
     <script src="~/js/oil-admin.js" asp-append-version="true"></script>
-</body>
-</html>
+}

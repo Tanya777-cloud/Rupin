@@ -1,30 +1,10 @@
-/* דף הזמנת שמן זית. הצבעים (var) מוגדרים ב-site.css. */
-
-.oil-header {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    padding: 18px 24px;
-    background: var(--primary);
-    color: var(--cream);
-}
-
-.oil-header strong {
-    font-size: 20px;
-    letter-spacing: 2px;
-}
-
-.oil-main {
-    max-width: 600px;
-    margin: 28px auto;
-    padding: 0 16px;
-}
+/* דף הזמנת שמן זית. הצבעים (var) מ-site.css, הבאנר והשדות (form-group) מ-home.css של צוות 7. */
 
 .oil-card {
-    padding: 28px;
+    margin-top: 24px;
+    padding: 24px;
     background: var(--cream);
-    border: 1px solid var(--light-olive);
-    border-radius: 14px;
+    border-radius: 18px;
 }
 
 .oil-card h1 {
@@ -33,37 +13,21 @@
     color: var(--primary);
 }
 
-.oil-intro {
-    margin: 0 0 22px;
+/* 16px כדי שהאייפון לא יגדיל את המסך כשנכנסים לשדה */
+.oil-card .form-group input,
+.oil-card .form-group select,
+.oil-card .form-group textarea {
+    font-size: 16px;
 }
 
-/* שדות הטופס */
-
-.oil-field {
-    margin-bottom: 14px;
-}
-
-.oil-field label,
+.oil-card .form-group label,
 .oil-label {
-    display: block;
-    margin-bottom: 6px;
+    font-size: 14px;
     font-weight: bold;
 }
 
-.oil-field small {
+.oil-card .form-group small {
     font-weight: normal;
-}
-
-.oil-field input,
-.oil-field select,
-.oil-field textarea {
-    width: 100%;
-    padding: 11px 12px;
-    font-size: 16px;
-    color: var(--text);
-    background: white;
-    border: 1px solid #8A9184;
-    border-radius: 8px;
 }
 
 /* הטלפון נכתב משמאל לימין, אבל מיושר לימין כמו שאר השדות */
@@ -71,22 +35,13 @@
     text-align: right;
 }
 
-.oil-main :focus-visible {
+.oil-card button:focus-visible {
     outline: 3px solid var(--blue);
     outline-offset: 1px;
 }
 
 .oil-row {
-    display: flex;
-    gap: 14px;
-}
-
-.oil-street {
-    flex: 1;
-}
-
-.oil-house {
-    width: 130px;
+    grid-template-columns: 1fr 130px;
 }
 
 /* כמות פחים */
@@ -123,7 +78,7 @@
 /* שגיאות */
 
 .oil-error {
-    margin: 5px 0 0;
+    margin: 0;
     font-size: 14px;
     color: #B3261E;
 }
@@ -132,9 +87,9 @@
     display: none;
 }
 
-.oil-field.invalid input,
-.oil-field.invalid select,
-.oil-field.invalid textarea {
+.oil-card .form-group.invalid input,
+.oil-card .form-group.invalid select,
+.oil-card .form-group.invalid textarea {
     border-color: #B3261E;
     background: #FFF6F5;
 }
@@ -161,6 +116,10 @@
 
 /* מסך האישור */
 
+.oil-confirm .quick-icon {
+    margin-bottom: 14px;
+}
+
 .oil-confirm h1:focus {
     outline: none;
 }
@@ -185,7 +144,7 @@
         padding: 20px 16px;
     }
 
-    .oil-house {
-        width: 105px;
+    .oil-row {
+        grid-template-columns: 1fr 105px;
     }
 }

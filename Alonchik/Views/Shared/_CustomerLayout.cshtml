@@ -1,0 +1,59 @@
+@{
+    // המסגרת של דפי הלקוח: אותם צבעים ולוגו כמו ב-_Layout של צוות 7,
+    // אבל עם תפריט עליון של לקוח ובלי האפשרויות של אלון.
+    var activeSection = ViewData["ActiveSection"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ALONCHIK</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/customer-layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <header class="customer-header">
+        <a asp-controller="Home" asp-action="About" class="customer-brand" aria-label="אלונצ'יק, לדף אודות">
+            <!-- הלוגו מ-_Layout.cshtml -->
+            <svg viewBox="0 0 60 50" aria-hidden="true">
+                <path d="M10 42 L29 5 L48 42 M18 28 H40"
+                      stroke="#D9C49A" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M29 22 Q43 7 51 13 Q45 26 29 22" fill="#A4B68B" />
+                <path d="M2 17 H19 M1 22 H12"
+                      stroke="#A4C7DB" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <strong>ALONCHIK</strong>
+        </a>
+
+        <nav class="customer-nav" aria-label="תפריט לקוח">
+            <a asp-controller="Order" asp-action="Index"
+               class="nav-item @(activeSection == "order" ? "active" : "")">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span>הזמנת שמן</span>
+            </a>
+            <a asp-controller="Home" asp-action="About"
+               class="nav-item @(activeSection == "about" ? "active" : "")">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                <span>אודות</span>
+            </a>
+            <a asp-controller="Home" asp-action="About" asp-fragment="contact" class="nav-item">
+                <i class="fa-regular fa-message" aria-hidden="true"></i>
+                <span>צור קשר</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="main-content customer-content">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
