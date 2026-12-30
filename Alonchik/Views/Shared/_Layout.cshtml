@@ -106,6 +106,20 @@
                     <span>אנליטיקות</span>
                 </a>
 
+                <a asp-controller="Dashboard"
+                   asp-action="Index"
+                   class="nav-item @(ViewData["ActiveSection"]?.ToString() == "dashboard" ? "active" : "")">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span>דשבורד קריאות</span>
+                </a>
+
+                <a asp-controller="Forecast"
+                   asp-action="Index"
+                   class="nav-item @(ViewData["ActiveSection"]?.ToString() == "forecast" ? "active" : "")">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>תחזית עבודה</span>
+                </a>
+
                 <a href="#" class="nav-item">
                     <i class="fa-regular fa-star"></i>
                     <span>דירוגים</span>

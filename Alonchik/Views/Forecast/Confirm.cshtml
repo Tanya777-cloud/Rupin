@@ -1,0 +1,50 @@
+@model List<WorkDraft>
+@{
+    ViewData["Title"] = "אישור עבודות";
+    ViewData["ActiveSection"] = "forecast";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/forecast.css" asp-append-version="true" />
+}
+
+<header class="fc-header">
+    <h1>בדקו לפני שמירה</h1>
+    <p>תקנו מה שלא זוהה נכון. הודעה שלא מסומנת לא תישמר.</p>
+</header>
+
+<form asp-action="Save" method="post">
+    <div asp-validation-summary="All" class="fc-error"></div>
+
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        <fieldset class="fc-card">
+            <legend class="visually-hidden">הודעה @(i + 1)</legend>
+            <blockquote>@Model[i].SourceText</blockquote>
+            <input type="hidden" asp-for="@Model[i].SourceText" />
+            <label class="fc-check"><input asp-for="@Model[i].Include" /> לשמור</label>
+            <div class="fc-fields">
+                <label>סוג עבודה
+                    <select asp-for="@Model[i].Type" class="@(Model[i].Type is null ? "fc-missing" : "")">
+                        <option value="">לא זוהה</option>
+                        @foreach (var type in Enum.GetValues<WorkType>())
+                        {
+                            <option value="@type">@type.Hebrew()</option>
+                        }
+                    </select>
+                </label>
+                <label>לקוח <input asp-for="@Model[i].CustomerName" /></label>
+                <label>טלפון <input asp-for="@Model[i].Phone" type="tel" /></label>
+                <label>יישוב <input asp-for="@Model[i].City" /></label>
+                <label>מועד <input asp-for="@Model[i].Date" type="date" /></label>
+                <label>מספר מזגנים <input asp-for="@Model[i].Units" min="1" max="50" /></label>
+                <label>דגם <input asp-for="@Model[i].AcModel" /></label>
+            </div>
+        </fieldset>
+    }
+
+    <div class="fc-actions">
+        <button type="submit" class="fc-button">אישור ושמירה</button>
+        <a asp-action="Index" class="fc-link">ביטול</a>
+    </div>
+</form>

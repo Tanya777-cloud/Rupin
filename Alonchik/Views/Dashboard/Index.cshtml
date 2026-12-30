@@ -1,0 +1,71 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "אנליטיקות";
+    ViewData["ActiveSection"] = "dashboard";
+    var withOpen = new ViewDataDictionary(ViewData) { ["ShowOpen"] = true };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+<header class="dash-header">
+    <h1>קריאות שירות מזגנים</h1>
+    <span class="dash-source">מקור: @Model.DataSource</span>
+</header>
+
+<section aria-labelledby="open-title">
+    <h2 id="open-title">קריאות פתוחות</h2>
+
+    <div class="dash-tiles">
+        <div class="dash-card"><span>פתוחות כעת</span><strong>@Model.OpenCalls</strong><small>מתוך @Model.TotalCalls קריאות</small></div>
+        <div class="dash-card"><span>פתוחות מעל 3 ימים</span><strong>@Model.OpenOverThreeDays</strong><small>כדאי לטפל בהן קודם</small></div>
+        <div class="dash-card"><span>זמן פתיחה ממוצע</span><strong>@(Model.AverageOpenDays?.ToString("0.0") ?? "–")</strong><small>ימים</small></div>
+    </div>
+
+    <div class="dash-grid dash-grid-open">
+        <div class="dash-card">
+            <h3>כמה זמן הן פתוחות</h3>
+            <partial name="_Bars" model="Model.OpenByAge" />
+        </div>
+        <div class="dash-card dash-table-wrap">
+            <h3>הקריאות שממתינות הכי הרבה זמן</h3>
+            <table class="dash-table">
+                <thead>
+                    <tr><th>קריאה</th><th>סוג</th><th>דגם</th><th>כתובת</th><th>נפתחה</th><th>ימים</th></tr>
+                </thead>
+                <tbody>
+                    @if (Model.OldestOpenCalls.Count == 0)
+                    {
+                        <tr><td colspan="6" class="dash-empty">אין קריאות פתוחות.</td></tr>
+                    }
+                    @foreach (var call in Model.OldestOpenCalls)
+                    {
+                        <tr>
+                            <td>@call.Fault.OrderId</td>
+                            <td>@call.ServiceType</td>
+                            <td><bdi>@call.Fault.AcModel</bdi></td>
+                            <td>@call.Fault.ServiceAddress</td>
+                            <td>@(call.Fault.CreatedAt?.ToString("dd/MM/yyyy") ?? "–")</td>
+                            <td>@(call.DaysOpen?.ToString() ?? "–")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section aria-labelledby="types-title">
+    <h2 id="types-title">סיווג תקלות</h2>
+    <div class="dash-grid">
+        <div class="dash-card">
+            <h3>לפי סוג שירות</h3>
+            <partial name="_Bars" model="Model.ByServiceType" view-data="withOpen" />
+        </div>
+        <div class="dash-card">
+            <h3>לפי דגם מזגן</h3>
+            <partial name="_Bars" model="Model.ByAcModel" view-data="withOpen" />
+        </div>
+    </div>
+</section>

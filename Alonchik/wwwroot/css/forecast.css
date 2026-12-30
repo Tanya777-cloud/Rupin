@@ -1,0 +1,42 @@
+/* ALONCHIK - תחזית עבודה. הצבעים מ-site.css */
+
+.fc-header h1 { font-size: 26px; margin: 0 0 4px; }
+.fc-header p, .fc-note { color: #5F665A; font-size: 14px; }
+.main-content h2 { font-size: 18px; margin: 0 0 14px; }
+
+.fc-card { background: var(--cream); border: 0; border-radius: 12px; padding: 18px; margin-bottom: 14px; min-width: 0; }
+.fc-card label { display: block; font-size: 14px; margin-bottom: 6px; }
+.fc-card textarea, .fc-fields input, .fc-fields select { width: 100%; padding: 8px 10px; border: 1px solid #CFCBBE; border-radius: 8px; background: #fff; color: var(--text); }
+.fc-card textarea { margin-bottom: 12px; }
+.fc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 12px; }
+.fc-button { padding: 10px 22px; border: 0; border-radius: 8px; background: var(--primary); color: #fff; font-weight: bold; cursor: pointer; }
+.fc-link { border: 0; background: none; padding: 4px; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.fc-ok { padding: 10px 16px; border-radius: 8px; background: var(--light-olive); }
+.fc-error { color: #9B2C1F; font-weight: bold; }
+.fc-error ul { margin: 0 0 10px; padding-inline-start: 18px; }
+.validation-summary-valid { display: none; }
+
+.fc-card blockquote { margin: 0 0 12px; padding: 10px 14px; border-inline-start: 4px solid var(--olive); background: var(--background); border-radius: 6px; }
+.fc-check { display: flex !important; align-items: center; gap: 8px; }
+.fc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.fc-fields .fc-missing { border: 2px solid #A8742F; }
+
+.fc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fc-tiles .fc-card { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.fc-tiles strong { font-size: 30px; line-height: 1.1; }
+
+.fc-day { display: grid; grid-template-columns: 110px minmax(0, 1fr) 100px; align-items: center; gap: 12px; padding: 7px 0; font-size: 14px; }
+.fc-day small { display: block; color: #5F665A; }
+.fc-bar { height: 14px; border-radius: 4px; background: #6F845A; }
+.fc-bar.over { background: #A8742F; }
+
+.fc-table-wrap { overflow-x: auto; }
+.fc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fc-table th, .fc-table td { padding: 8px; text-align: right; border-bottom: 1px solid #ECE8DE; white-space: nowrap; }
+.fc-table th { color: #5F665A; font-weight: normal; }
+.fc-table form { margin: 0; }
+
+@media (max-width: 600px) {
+    .fc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fc-day { grid-template-columns: 82px minmax(0, 1fr) 70px; gap: 8px; }
+}
