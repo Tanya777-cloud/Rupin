@@ -1,0 +1,74 @@
+/* התפריט העליון של דפי הלקוח. הצבעים והכפתורים (nav-item) מ-site.css. */
+
+.customer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 30px;
+    background-color: var(--primary);
+    color: var(--cream);
+}
+
+.customer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.customer-brand svg {
+    width: 46px;
+    height: 40px;
+}
+
+.customer-brand strong {
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.customer-nav {
+    display: flex;
+    gap: 7px;
+}
+
+.customer-nav .nav-item {
+    gap: 9px;
+    padding: 12px 15px;
+}
+
+.customer-header a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.customer-content {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .customer-header {
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px 10px 8px;
+    }
+
+    .customer-nav {
+        justify-content: center;
+        width: 100%;
+        gap: 4px;
+    }
+
+    /* ב-site.css השמות מוסתרים במסך קטן. ללקוח משאירים אותם. */
+    .customer-nav .nav-item span {
+        display: inline;
+    }
+
+    .customer-nav .nav-item {
+        padding: 12px 9px;
+    }
+
+    .customer-nav .nav-item i {
+        width: auto;
+    }
+}

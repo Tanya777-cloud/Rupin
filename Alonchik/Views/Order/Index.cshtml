@@ -1,0 +1,117 @@
+@{
+    ViewData["Title"] = "הזמנת שמן זית";
+    ViewData["ActiveSection"] = "order";
+    // תפריט של לקוח, ולא התפריט הצדדי של אלון
+    Layout = "_CustomerLayout";
+}
+
+@section Styles {
+    <!-- home.css של צוות 7 נותן את הבאנר ואת שדות הטופס, oil-order.css את מה שמיוחד לדף הזה -->
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/oil-order.css" asp-append-version="true" />
+}
+
+<!-- מסך 1: טופס הזמנה -->
+<div id="order-screen">
+
+    <section class="welcome-banner">
+        <div class="welcome-text">
+            <h1>הזמנת שמן זית</h1>
+            <p>פחים של 2 ליטר, במשלוח עד הבית באזור המרכז.</p>
+        </div>
+
+        <!-- ענף הזית מהבאנר של צוות 7 -->
+        <svg class="welcome-illustration" viewBox="0 0 110 95" aria-hidden="true">
+            <circle cx="55" cy="48" r="38" fill="#D5DECC" />
+            <path d="M27 87 Q57 57 88 12" stroke="#7A8B63" stroke-width="2" fill="none" />
+            <g fill="#91A17A">
+                <ellipse cx="40" cy="65" rx="6" ry="15" transform="rotate(-40 40 65)" />
+                <ellipse cx="55" cy="45" rx="6" ry="15" transform="rotate(-40 55 45)" />
+                <ellipse cx="70" cy="25" rx="6" ry="15" transform="rotate(-40 70 25)" />
+                <ellipse cx="57" cy="70" rx="6" ry="15" transform="rotate(55 57 70)" />
+                <ellipse cx="72" cy="49" rx="6" ry="15" transform="rotate(55 72 49)" />
+                <ellipse cx="87" cy="29" rx="6" ry="15" transform="rotate(55 87 29)" />
+            </g>
+        </svg>
+    </section>
+
+    <section class="oil-card">
+        <!-- data-field הוא שם השדה בשרת. לפיו יודעים איפה להציג כל שגיאה. -->
+        <form id="order-form" novalidate>
+
+            <div class="form-group" data-field="fullName">
+                <label for="fullName">שם מלא</label>
+                <input id="fullName" type="text" autocomplete="name" maxlength="100" aria-describedby="fullName-error" />
+                <p class="oil-error" id="fullName-error"></p>
+            </div>
+
+            <div class="form-group" data-field="phone">
+                <label for="phone">טלפון נייד</label>
+                <input id="phone" type="tel" autocomplete="tel" placeholder="0501234567" dir="ltr" aria-describedby="phone-error" />
+                <p class="oil-error" id="phone-error"></p>
+            </div>
+
+            <div class="form-group" data-field="cityId">
+                <label for="cityId">עיר</label>
+                <select id="cityId" aria-describedby="cityId-error">
+                    <option value="">טוען ערים...</option>
+                </select>
+                <p class="oil-error" id="cityId-error"></p>
+            </div>
+
+            <div class="form-row oil-row">
+                <div class="form-group oil-street" data-field="street">
+                    <label for="street">רחוב</label>
+                    <input id="street" type="text" maxlength="100" aria-describedby="street-error" />
+                    <p class="oil-error" id="street-error"></p>
+                </div>
+
+                <div class="form-group oil-house" data-field="houseNumber">
+                    <label for="houseNumber">מספר בית</label>
+                    <input id="houseNumber" type="text" maxlength="10" aria-describedby="houseNumber-error" />
+                    <p class="oil-error" id="houseNumber-error"></p>
+                </div>
+            </div>
+
+            <div class="form-group" data-field="deliveryNotes">
+                <label for="deliveryNotes">הערות למשלוח <small>(לא חובה)</small></label>
+                <textarea id="deliveryNotes" rows="2" maxlength="500" placeholder="קומה, דירה, קוד כניסה" aria-describedby="deliveryNotes-error"></textarea>
+                <p class="oil-error" id="deliveryNotes-error"></p>
+            </div>
+
+            <div class="form-group" data-field="tinQuantity">
+                <span class="oil-label" id="tins-label">מספר פחים</span>
+                <div class="oil-tins" role="group" aria-labelledby="tins-label">
+                    <button type="button" id="plus" aria-label="הוספת פח">+</button>
+                    <output id="tinQuantity">1</output>
+                    <button type="button" id="minus" aria-label="הורדת פח">−</button>
+                    <span>סה"כ <b id="liters">2</b> ליטר</span>
+                </div>
+                <p class="oil-error" id="tinQuantity-error"></p>
+            </div>
+
+            <p id="form-error" class="oil-form-error" role="alert" hidden></p>
+
+            <button type="submit" id="submit" class="btn-primary oil-submit">שליחת הזמנה</button>
+        </form>
+    </section>
+</div>
+
+<!-- מסך 2: אישור הזמנה. מוסתר עד שההזמנה נשמרת. -->
+<section id="confirm-screen" class="oil-card oil-confirm" hidden>
+    <div class="quick-icon customers-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+    <h1 id="confirm-title" tabindex="-1">ההזמנה התקבלה!</h1>
+    <dl>
+        <dt>מספר הזמנה</dt>
+        <dd id="confirm-id"></dd>
+        <dt>כמות</dt>
+        <dd id="confirm-tins"></dd>
+        <dt>כתובת למשלוח</dt>
+        <dd id="confirm-address"></dd>
+    </dl>
+    <button type="button" id="again" class="btn-primary oil-submit">הזמנה נוספת</button>
+</section>
+
+@section Scripts {
+    <script src="~/js/oil-order.js" asp-append-version="true"></script>
+}
