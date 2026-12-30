@@ -1,0 +1,244 @@
+/* דף הניהול של אלון. התפריט והצבעים מ-site.css, הבאנר והאייקונים מ-home.css של צוות 7. */
+
+/* מסך הכניסה: בלי התפריט הצדדי, הוא מופיע רק אחרי הכניסה */
+body:has(#login-screen:not([hidden])) .sidebar {
+    display: none;
+}
+
+.admin-login {
+    max-width: 440px;
+    margin: 6vh auto 0;
+}
+
+.admin-login .quick-icon {
+    margin-bottom: 14px;
+}
+
+.admin-login h1 {
+    margin-bottom: 18px;
+}
+
+#username,
+#password {
+    text-align: right;
+}
+
+#list-screen {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.admin-banner {
+    min-height: 0;
+    margin-bottom: 18px;
+}
+
+.admin-banner h1 {
+    margin-bottom: 8px;
+}
+
+.admin-banner h1:focus {
+    outline: none;
+}
+
+.admin-banner p {
+    margin: 0;
+}
+
+/* כרטיסי הסיכום */
+
+.admin-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 18px;
+}
+
+/* המספר מוצג מעל התווית */
+.admin-summary div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 16px 8px;
+    text-align: center;
+    background: var(--cream);
+    border-radius: 12px;
+}
+
+.admin-summary dt {
+    font-size: 14px;
+}
+
+.admin-summary .quick-icon {
+    margin: 0 auto 8px;
+}
+
+.admin-summary dd {
+    margin: 0;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* סינון ורענון */
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-toolbar label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.admin-toolbar input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+}
+
+.admin-message {
+    margin: 18px 0;
+    text-align: center;
+}
+
+/* עיר */
+
+.admin-city {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 26px 0 10px;
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.admin-city small {
+    font-size: 15px;
+    font-weight: normal;
+    color: var(--text);
+}
+
+/* הזמנה */
+
+.admin-order {
+    margin: 0 0 12px;
+    padding: 18px;
+    border-right: 4px solid var(--caramel);
+}
+
+.admin-order p {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-order-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-order h3 {
+    margin: 0;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.order-tins {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.admin-order .order-notes {
+    padding: 8px 10px;
+    background: var(--light-caramel);
+    border-radius: 8px;
+}
+
+.order-phone {
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: underline;
+}
+
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.admin-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 15px;
+    color: var(--primary);
+    background: white;
+    border: 1px solid #DDE2D7;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.admin-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.order-toggle {
+    font-weight: bold;
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* הזמנה שכבר סופקה */
+
+.admin-order.delivered {
+    border-right-color: var(--olive);
+    background: var(--light-olive);
+}
+
+.admin-order.delivered .order-name,
+.admin-order.delivered .order-address {
+    text-decoration: line-through;
+}
+
+.admin-order.delivered .order-toggle {
+    color: var(--primary);
+    background: transparent;
+}
+
+@media (max-width: 480px) {
+    .admin-summary {
+        gap: 8px;
+    }
+
+    .admin-summary dt {
+        font-size: 13px;
+    }
+
+    /* בטלפון: ניווט בשורה אחת, ו"סופק" ברוחב מלא מתחת */
+    .admin-actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .order-toggle {
+        grid-column: 1 / -1;
+    }
+
+    .admin-button {
+        padding: 8px 6px;
+        font-size: 14px;
+    }
+}
