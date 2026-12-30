@@ -1,57 +1,127 @@
-@model List<WebApplication1.Models.Fault>
+@using WebApplication1.Models
+@model List<Fault>
 @{
     ViewData["Title"] = "תקלות";
     ViewData["ActiveSection"] = "faults";
 }
 
+<link rel="stylesheet" href="~/css/faults.css"
+      asp-append-version="true" />
+<section class="faults-page">
 
-<header class="page-header">
-    <div>
-        <h1>ניהול תקלות וטיפולים</h1>
-        <p>ניהול הזמנות שירותי מיזוג אוויר</p>
-    </div>
-    <div class="btn-group">
-        <a asp-action="NewOrder" class="btn btn-outline">טופס פתיחה מלא</a>
-        <button type="button" class="btn btn-primary" onclick="openModal('quickNewOrderModal')">+ הזמנת שירות חדשה</button>
-    </div>
-</header>
+    <header class="page-header">
+        <div>
+            <h1>ניהול תקלות וטיפולים</h1>
+            <p>ניהול הזמנות שירותי מיזוג אוויר</p>
+        </div>
 
-@if (Model.Count == 0)
-{
-    <p>לא נמצאו הזמנות שירות במערכת.</p>
+        <div class="btn-group">
+            <a  asp-controller="Faults" 
+                asp-action="NewServiceOrder" 
+               class="btn btn-outline">
+               טופס פתיחת הזמנת שירות</a>
+            <button type="button" class="btn btn-primary" 
+                    onclick="openModal('quickNewOrderModal')">+ הזמנת שירות חדשה</button>
+        </div>
+    </header>
+    <section class="faults-table-card">
+        <h2 class="faults-table-title">
+            רשימת הזמנות שירות</h2>
+        <p class="faults-table-subtitle">
+            ניהול ומעקב אחר הזמנות השירות במערכת</p>    
+        @if (Model.Count == 0)
+        {
+            <div class="faults-empty">
+                לא נמצאו הזמנות שירות במערכת.
+            </div>
+        }
+        else
+        {
+            <div class="faults-table-wrapper" dir="rtl">
+                <table class="faults-table">
+                    <thead>
+                        <tr>
+                            <th>מספר הזמנה</th>
+                            <th>מספר לקוח</th>
+                            <th>סוג שירות</th>
+                            <th>תיאור התקלה</th>
+                            <th>כתובת</th>
+                            <th>דגם מזגן</th>
+                            <th>סטטוס</th>
+                            <th>תאריך פתיחה</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var fault in Model)
+                        {
+                            <tr>
+                                <td> 
+                                    <strong> #@fault.OrderId </strong>
+                                </td>
+                                <td>@fault.CustomerId</td>
+                                <td>@GetServiceTypeText(fault.Type)</td>
+                                <td>@fault.Description</td>
+                                <td>@fault.ServiceAddress</td>
+                                <td>@fault.AcModel</td>
+                                <td>
+                                    <span class="faults-status @GetStatusClass(fault.Status)">
+                                        @GetStatusText(fault.Status)
+                                    </span>
+                                </td>
+                                <td>@fault.CreatedAt.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</section>
+
+@functions {
+
+    private string GetServiceTypeText(ServiceType type)
+    {
+        return type switch
+        {
+            ServiceType.Repair => "תיקון מזגן",
+            ServiceType.Maintenance => "טיפול תקופתי",
+            _ => "לא ידוע"
+        };
+    }
+
+    private string GetStatusText(FaultStatus status)
+    {
+        return status switch
+        {
+            FaultStatus.New => "חדשה",
+            FaultStatus.PendingCustomerConfirmation => "ממתינה לאישור לקוח",
+            FaultStatus.PendingApproval => "ממתינה לאישור",
+            FaultStatus.Approved => "מאושרת",
+            FaultStatus.InProgress => "בטיפול",
+            FaultStatus.Completed => "הושלמה",
+            FaultStatus.Closed => "סגורה",
+            FaultStatus.Cancelled => "בוטלה",
+            _ => "לא ידוע"
+        };
+    }
+
+    private string GetStatusClass(FaultStatus status)
+    {
+        return status switch
+        {
+            FaultStatus.New => "status-new",
+            FaultStatus.PendingCustomerConfirmation => "status-pending",
+            FaultStatus.PendingApproval => "status-pending",
+            FaultStatus.Approved => "status-approved",
+            FaultStatus.InProgress => "status-progress",
+            FaultStatus.Completed => "status-completed",
+            FaultStatus.Closed => "status-closed",
+            FaultStatus.Cancelled => "status-cancelled",
+            _ => ""
+        };
+    }
 }
-else
-{
-    <div class="table-responsive" dir="rtl">
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>מספר הזמנה</th>
-                    <th>מספר לקוח</th>
-                    <th>סוג שירות</th>
-                    <th>תיאור התקלה</th>
-                    <th>כתובת</th>
-                    <th>דגם מזגן</th>
-                    <th>סטטוס</th>
-                    <th>תאריך פתיחה</th>
-                </tr>
-            </thead>
 
-            <tbody>
-                @foreach (var fault in Model)
-                {
-                    <tr>
-                        <td>@fault.OrderId</td>
-                        <td>@fault.CustomerId</td>
-                        <td>@fault.Type</td>
-                        <td>@fault.Description</td>
-                        <td>@fault.ServiceAddress</td>
-                        <td>@fault.AcModel</td>
-                        <td>@fault.Status</td>
-                        <td>@fault.CreatedAt.ToString("dd/MM/yyyy")</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-}
+
